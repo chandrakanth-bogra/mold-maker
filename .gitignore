@@ -1,5 +1,4 @@
 /target
 **/target
-/vendor/
 *.swp
 .DS_Store

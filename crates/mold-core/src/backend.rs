@@ -1,10 +1,7 @@
 //! Geometry kernel abstraction.
 //!
-//! The mold pipeline only talks to `GeometryBackend`. Planned implementations:
-//! - `ScultaBackend`   : wraps Sculta (vendor/sculta, GPL-3.0-or-later, pure Rust, MCP-ready)
-//! - `ManifoldBackend`: wraps manifold-csg (Apache-2.0 Manifold kernel via C++ bindings)
-//!
-//! Neither is wired in yet; the choice is still open (see README "Geometry backend").
+//! The mold pipeline only talks to `GeometryBackend`. The real implementation is
+//! `ManifoldBackend` in the `mold-manifold` crate (Apache-2.0 manifold kernel).
 //! `NullBackend` lets the app and pipeline run end to end today and reports which
 //! operation is missing.
 

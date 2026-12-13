@@ -10,7 +10,7 @@
 //! 7. pour hole      -> sprue/funnel for casting material (`mold::pour`)
 //!
 //! All solid-geometry operations go through the `GeometryBackend` trait so the
-//! kernel (Sculta, manifold, or something else) can be swapped without touching
+//! kernel (manifold today) can be swapped without touching
 //! the mold logic or the UI.
 
 pub mod backend;

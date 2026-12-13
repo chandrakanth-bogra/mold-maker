@@ -42,44 +42,22 @@ crates/
   mold-app/           eframe/egui UI
     src/main.rs       side panel, settings, Generate button
     src/viewer.rs     offscreen wgpu renderer shown as an egui texture
-vendor/sculta/        clone of github.com/wrong-nebula/sculta (not committed, see below)
 samples/              torus.stl, block.stl
 ```
 
 Pipeline order inside `generate_mold`: block → parting plane → subtract model
 → sprue → vents → split into halves → keys.
 
-## Geometry backend: Sculta or manifold (not decided)
+## Geometry engine: manifold
 
-All solid modelling sits behind one trait, so the choice can wait:
-
-```rust
-pub trait GeometryBackend {
-    fn subtract(&self, a: &Mesh, b: &Mesh) -> Result<Mesh>;
-    fn union(&self, a: &Mesh, b: &Mesh) -> Result<Mesh>;
-    fn split(&self, solid: &Mesh, plane: Plane) -> Result<(Mesh, Mesh)>;
-    fn cylinder(&self, a: Vec3, b: Vec3, r: f32, segments: u32) -> Result<Mesh>;
-    fn repair(&self, mesh: &Mesh) -> Result<Mesh>;
-}
-```
-
-| | Sculta | manifold (manifold-csg crate) |
-|---|---|---|
-| Language | Pure Rust | Rust bindings to a C++ kernel (needs a C++ toolchain) |
-| Strengths | Agent-ready: CLI and MCP server, STEP/3MF export, bevel, shell | Very robust, fast mesh booleans; used by most mold tools (moldgen, matta174/mold-maker) |
-| Watch out | Young project; booleans on messy scanned STLs untested here | Extra build dependency; less CAD-style tooling |
-| License | GPL-3.0-or-later (the whole app becomes GPL if linked) | Apache-2.0 kernel |
-
-Suggested next step: write `ScultaBackend` and `ManifoldBackend` behind cargo
-features, run both on the same Props World STLs, and keep whichever survives
-real models. The license matters only if the tool is ever sold closed source.
-
-`vendor/sculta` is a plain clone (commit ad920b8, 13 Dec 2026) kept for
-reference and is ignored by git; it is not built as part of this workspace.
+All solid modelling goes through the `GeometryBackend` trait, implemented by
+`ManifoldBackend` (crate `mold-manifold`, wrapping the Apache-2.0 manifold
+kernel through the `manifold-csg` crate). Native builds need cmake and a C++
+compiler. Sculta was considered and dropped on 13 Dec 2026.
 
 ## Next steps
 
-1. Pick and implement a backend (see above).
+1. Wire in the manifold backend.
 2. `parting::undercut_fraction` to choose the pull axis automatically.
 3. Vents at trapped-air high points; keys as pins and sockets with clearance.
 4. Show the generated halves in the viewer (exploded view, per-part toggle) and export STL/3MF.

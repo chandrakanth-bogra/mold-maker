@@ -127,7 +127,7 @@ impl MoldApp {
         let can_generate = self.model.is_some();
         if ui.add_enabled(can_generate, egui::Button::new("Generate mold")).clicked() {
             if let Some(model) = &self.model {
-                // Swap NullBackend for a real kernel once Sculta or manifold is chosen.
+                // Swap NullBackend for a real kernel (manifold).
                 self.status = match generate_mold(&NullBackend, model, &self.settings) {
                     Ok(parts) => format!(
                         "Generated {} parts. Skipped: {}",

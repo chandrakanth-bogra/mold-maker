@@ -1,8 +1,6 @@
 [workspace]
 resolver = "2"
 members = ["crates/mold-core", "crates/mold-app"]
-# Sculta is cloned for reference and for a future backend; it is not built as part of this workspace yet.
-exclude = ["vendor"]
 
 [workspace.package]
 version = "0.1.0"
