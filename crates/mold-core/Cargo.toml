@@ -1,0 +1,11 @@
+[package]
+name = "mold-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Mold generation pipeline for mold-maker (geometry backend behind a trait)"
+
+[dependencies]
+glam.workspace = true
+thiserror.workspace = true
+stl_io.workspace = true

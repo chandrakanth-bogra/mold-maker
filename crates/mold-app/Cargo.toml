@@ -1,0 +1,19 @@
+[package]
+name = "mold-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Desktop UI for mold-maker: egui + wgpu viewer"
+
+[[bin]]
+name = "mold-maker"
+path = "src/main.rs"
+
+[dependencies]
+mold-core = { path = "../mold-core" }
+glam.workspace = true
+anyhow.workspace = true
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "wgpu", "wayland", "x11"] }
+egui-wgpu = "0.38"
+bytemuck = { version = "1", features = ["derive"] }
+rfd = "0.18"
