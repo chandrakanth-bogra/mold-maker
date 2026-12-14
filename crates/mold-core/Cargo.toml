@@ -6,6 +6,9 @@ rust-version.workspace = true
 description = "Mold generation pipeline for mold-maker (geometry backend behind a trait)"
 
 [dependencies]
-glam.workspace = true
+glam = { workspace = true, features = ["serde"] }
 thiserror.workspace = true
 stl_io.workspace = true
+serde.workspace = true
+toml.workspace = true
+serde_json.workspace = true

@@ -1,26 +1,27 @@
-//! mold-core: turns a closed triangle mesh into printable mold parts.
+//! mold-core: checks whether a model can be molded and turns it into
+//! printable mold parts.
 //!
-//! Pipeline (see `pipeline::generate_mold`):
-//! 1. bounding box   -> size the mold block around the model (`mold::bbox`)
-//! 2. parting line   -> choose where the mold splits (`mold::parting`)
-//! 3. subtract       -> carve the model out of the block (`backend::GeometryBackend::subtract`)
-//! 4. split          -> cut the block into halves along the parting plane (`backend::GeometryBackend::split`)
-//! 5. keys           -> registration pins/sockets so halves align (`mold::keys`)
-//! 6. vents          -> air escape channels (`mold::vents`)
-//! 7. pour hole      -> sprue/funnel for casting material (`mold::pour`)
+//! - `repair` + `analysis`: fix the mesh, find undercuts, thin walls,
+//!   trapped cavities and the best pull direction, and give a verdict.
+//! - `mold`: seven mold types (block, contoured, multi-part, shell,
+//!   open-face, pour box, silicone mother mold).
+//! - `presets`: pourable materials and FDM/resin printers.
 //!
-//! All solid-geometry operations go through the `GeometryBackend` trait so the
-//! kernel (manifold today) can be swapped without touching
-//! the mold logic or the UI.
+//! All solid-geometry operations go through the `GeometryBackend` trait
+//! (manifold today, in the `mold-manifold` crate).
 
+pub mod analysis;
 pub mod backend;
+pub mod bvh;
 pub mod error;
 pub mod io;
 pub mod mesh;
 pub mod mold;
-pub mod pipeline;
+pub mod presets;
+pub mod repair;
+pub mod samples;
+pub mod shapes;
 
-pub use backend::{GeometryBackend, NullBackend};
+pub use backend::{GeometryBackend, NullBackend, Plane};
 pub use error::{MoldError, Result};
 pub use mesh::{Aabb, Mesh};
-pub use pipeline::{generate_mold, MoldParts, MoldSettings};

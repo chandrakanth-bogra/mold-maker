@@ -1,0 +1,672 @@
+{
+  "printer": "saturn4_ultra",
+  "samples": [
+    {
+      "id": "pawn",
+      "name": "Chess pawn",
+      "tests": "Turned profile with necks (undercuts on a vertical pull)",
+      "triangles": 2048,
+      "verdict": "Good for a rigid two-part mold",
+      "findings": [
+        "Info: 18% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "undercut_pct": 0.0,
+      "analysis_seconds": 0.12850438
+    },
+    {
+      "id": "snowman",
+      "name": "Snowman",
+      "tests": "Figurine: stacked spheres, thin arms, nose, hat",
+      "triangles": 12458,
+      "verdict": "Good after automatic repair",
+      "findings": [
+        "Info: Fixed: 176 duplicate vertices merged",
+        "Info: Fixed: 384 zero-area triangles removed",
+        "Info: Fixed: 32 holes closed",
+        "Warn: 16 faces cut through other faces (self-intersecting). The mold engine merges them, but check the result",
+        "Info: 13% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "undercut_pct": 0.0372346,
+      "analysis_seconds": 0.44206676
+    },
+    {
+      "id": "hand",
+      "name": "Hand",
+      "tests": "Spread fingers, a bent finger, thin features",
+      "triangles": 3434,
+      "verdict": "Good after automatic repair",
+      "findings": [
+        "Info: Fixed: 1 zero-area triangles removed",
+        "Info: Fixed: 1 holes closed",
+        "Warn: 9 faces cut through other faces (self-intersecting). The mold engine merges them, but check the result"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 0.014190425,
+      "analysis_seconds": 0.23553562
+    }
+  ],
+  "molds": [
+    {
+      "sample": "pawn",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 0.029591428,
+      "cast_g": 8.088612,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 2852,
+          "volume_cm3": 30.26514,
+          "size_mm": [
+            36.192,
+            51.513596,
+            18.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 2832,
+          "volume_cm3": 30.406736,
+          "size_mm": [
+            36.192,
+            51.513596,
+            20.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.3941593,
+          "size_mm": [
+            24.192001,
+            39.513596,
+            24.191998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 12.1 mm above the model's base",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 2.0239828,
+      "cast_g": 8.088612,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 42508,
+          "volume_cm3": 11.86441,
+          "size_mm": [
+            48.192,
+            63.513596,
+            16.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 42526,
+          "volume_cm3": 11.890435,
+          "size_mm": [
+            48.192,
+            63.513596,
+            17.895998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.3941593,
+          "size_mm": [
+            24.192001,
+            39.513596,
+            24.191998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.0 mm shell, 4 bolt holes for M3 (3.4 mm), 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "Stand it in a box of rice or sand while pouring",
+        "Removed 1 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 8.143736,
+      "cast_g": 6.721748,
+      "silicone_g": 30.021008,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 133766,
+          "volume_cm3": 19.215334,
+          "size_mm": [
+            59.44,
+            74.79199,
+            21.72
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 133266,
+          "volume_cm3": 19.088102,
+          "size_mm": [
+            59.44,
+            74.79199,
+            24.023998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 2206,
+          "volume_cm3": 6.984195,
+          "size_mm": [
+            24.24,
+            59.191994,
+            24.239998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 116948,
+          "volume_cm3": 24.81075,
+          "size_mm": [
+            36.239998,
+            51.591995,
+            36.239998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.6 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole",
+        "Removed 1 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 0.12387074,
+      "cast_g": 19.916683,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 7768,
+          "volume_cm3": 96.68505,
+          "size_mm": [
+            60.72986,
+            78.479996,
+            22.079014
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 9380,
+          "volume_cm3": 101.784256,
+          "size_mm": [
+            60.72986,
+            78.479996,
+            25.798157
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.744413,
+          "size_mm": [
+            42.72986,
+            60.479996,
+            27.17717
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 14.1 mm above the model's base",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 2.285964,
+      "cast_g": 19.916683,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 40404,
+          "volume_cm3": 22.43052,
+          "size_mm": [
+            72.31414,
+            90.079994,
+            17.074024
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 43974,
+          "volume_cm3": 22.911774,
+          "size_mm": [
+            72.31414,
+            90.079994,
+            19.891329
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.744413,
+          "size_mm": [
+            42.72986,
+            60.479996,
+            27.17717
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.0 mm shell, 4 bolt holes for M3 (3.4 mm), 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 7.1510463,
+      "cast_g": 16.551039,
+      "silicone_g": 50.288292,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 102944,
+          "volume_cm3": 33.004013,
+          "size_mm": [
+            83.61042,
+            101.39999,
+            22.701004
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 108846,
+          "volume_cm3": 33.59899,
+          "size_mm": [
+            83.61042,
+            101.39999,
+            26.028925
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 12266,
+          "volume_cm3": 16.390217,
+          "size_mm": [
+            42.81464,
+            80.19999,
+            27.231092
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 105606,
+          "volume_cm3": 41.56057,
+          "size_mm": [
+            54.80778,
+            72.59999,
+            39.22278
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.6 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole",
+        "Removed 2 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [
+        "No clear spot for a separate silicone pour hole: pour through the stem gap"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 0.052007113,
+      "cast_g": 67.641914,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 4718,
+          "volume_cm3": 583.9614,
+          "size_mm": [
+            105.9175,
+            160.28638,
+            36.143112
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 3788,
+          "volume_cm3": 512.5642,
+          "size_mm": [
+            105.9175,
+            160.28638,
+            36.712418
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 53.471867,
+          "size_mm": [
+            69.15457,
+            123.52345,
+            31.0926
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 13.3 mm above the model's base",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [
+        "3% of the surface locks into a flat cut: use the shaped cut, more parts or silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 1.3646433,
+      "cast_g": 67.641914,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 29634,
+          "volume_cm3": 64.93059,
+          "size_mm": [
+            113.11188,
+            167.48044,
+            25.755472
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 26162,
+          "volume_cm3": 59.77273,
+          "size_mm": [
+            113.11188,
+            167.48044,
+            19.122873
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 53.471867,
+          "size_mm": [
+            69.15457,
+            123.52345,
+            31.0926
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.0 mm shell, 4 bolt holes for M3 (3.4 mm), 4 vents",
+        "Pour hole enters the model's highest point, from the top",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "saturn4_ultra",
+      "ok": true,
+      "error": null,
+      "seconds": 3.7659416,
+      "cast_g": 56.211365,
+      "silicone_g": 128.13516,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 70572,
+          "volume_cm3": 82.43409,
+          "size_mm": [
+            124.471176,
+            178.95302,
+            27.175789
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 63022,
+          "volume_cm3": 80.18788,
+          "size_mm": [
+            124.471176,
+            178.95302,
+            25.25959
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 3600,
+          "volume_cm3": 54.360195,
+          "size_mm": [
+            69.29179,
+            123.76853,
+            50.74544
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 61040,
+          "volume_cm3": 105.89682,
+          "size_mm": [
+            81.256775,
+            135.74005,
+            42.84867
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.6 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's highest point, from the top",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole",
+        "Removed 1 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    }
+  ]
+}

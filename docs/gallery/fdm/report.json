@@ -1,0 +1,4589 @@
+{
+  "printer": "bambu_x1",
+  "samples": [
+    {
+      "id": "cube",
+      "name": "Cube",
+      "tests": "Simplest case: flat faces, no undercuts",
+      "triangles": 12,
+      "verdict": "Good for a rigid two-part mold",
+      "findings": [
+        "Info: 67% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 0.0,
+      "analysis_seconds": 0.000124275
+    },
+    {
+      "id": "puck",
+      "name": "Puck",
+      "tests": "Round edge on the parting line",
+      "triangles": 768,
+      "verdict": "Good for a rigid two-part mold",
+      "findings": [
+        "Info: 14% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 0.0,
+      "analysis_seconds": 0.023102993
+    },
+    {
+      "id": "coin",
+      "name": "Star coin",
+      "tests": "Shallow relief, open-face molds",
+      "triangles": 1572,
+      "verdict": "Good for a rigid two-part mold",
+      "findings": [
+        "Info: 11% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 0.0,
+      "analysis_seconds": 0.10672314
+    },
+    {
+      "id": "pawn",
+      "name": "Chess pawn",
+      "tests": "Turned profile with necks (undercuts on a vertical pull)",
+      "triangles": 2048,
+      "verdict": "Good for a rigid two-part mold",
+      "findings": [
+        "Info: 18% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "undercut_pct": 0.0,
+      "analysis_seconds": 0.12853347
+    },
+    {
+      "id": "torus",
+      "name": "Ring",
+      "tests": "Through-hole, best pull axis search",
+      "triangles": 4096,
+      "verdict": "Good for a rigid two-part mold",
+      "findings": [],
+      "best_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "undercut_pct": 0.0,
+      "analysis_seconds": 0.1844917
+    },
+    {
+      "id": "cup",
+      "name": "Cup with handle",
+      "tests": "Deep open cavity plus a handle loop",
+      "triangles": 3018,
+      "verdict": "Has undercuts: use silicone, a mother mold or more parts",
+      "findings": [
+        "Info: Fixed: 8 duplicate vertices merged",
+        "Info: Fixed: 16 zero-area triangles removed",
+        "Warn: 4 faces cut through other faces (self-intersecting). The mold engine merges them, but check the result",
+        "Warn: 0.6% of the surface is thinner than 1.0 mm (thinnest about 0.75 mm): may not fill or may break",
+        "Warn: 6.1% of the surface is trapped for any two-part rigid mold (undercuts)"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 6.093701,
+      "analysis_seconds": 0.44000003
+    },
+    {
+      "id": "snowman",
+      "name": "Snowman",
+      "tests": "Figurine: stacked spheres, thin arms, nose, hat",
+      "triangles": 12458,
+      "verdict": "Good after automatic repair",
+      "findings": [
+        "Info: Fixed: 176 duplicate vertices merged",
+        "Info: Fixed: 384 zero-area triangles removed",
+        "Info: Fixed: 32 holes closed",
+        "Warn: 16 faces cut through other faces (self-intersecting). The mold engine merges them, but check the result",
+        "Info: 13% of the surface has less than 1.0 degrees of draft: add release agent, or prefer silicone"
+      ],
+      "best_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "undercut_pct": 0.0372346,
+      "analysis_seconds": 0.452116
+    },
+    {
+      "id": "hand",
+      "name": "Hand",
+      "tests": "Spread fingers, a bent finger, thin features",
+      "triangles": 3434,
+      "verdict": "Good after automatic repair",
+      "findings": [
+        "Info: Fixed: 1 zero-area triangles removed",
+        "Info: Fixed: 1 holes closed",
+        "Warn: 9 faces cut through other faces (self-intersecting). The mold engine merges them, but check the result"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 0.014190425,
+      "analysis_seconds": 0.23716708
+    },
+    {
+      "id": "hollow_ball",
+      "name": "Hollow ball",
+      "tests": "Sealed inner cavity: must be flagged as not moldable",
+      "triangles": 7936,
+      "verdict": "Not moldable as it is",
+      "findings": [
+        "Block: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole",
+        "Warn: 37.7% of the surface is trapped for any two-part rigid mold (undercuts)"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 37.691982,
+      "analysis_seconds": 0.5028803
+    },
+    {
+      "id": "broken_ring",
+      "name": "Broken ring",
+      "tests": "Holes in the mesh: must be repaired first",
+      "triangles": 4086,
+      "verdict": "Good after automatic repair",
+      "findings": [
+        "Info: Fixed: 4 holes closed",
+        "Info: Mesh had 18 open edges; closed them"
+      ],
+      "best_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "undercut_pct": 0.031546,
+      "analysis_seconds": 0.18905427
+    }
+  ],
+  "molds": [
+    {
+      "sample": "cube",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.030525004,
+      "cast_g": 34.981293,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 2088,
+          "volume_cm3": 23.340904,
+          "size_mm": [
+            42.239998,
+            42.239998,
+            21.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 1636,
+          "volume_cm3": 23.881147,
+          "size_mm": [
+            42.239998,
+            42.239998,
+            23.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12,
+          "volume_cm3": 27.653196,
+          "size_mm": [
+            30.24,
+            30.24,
+            30.24
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 15.1 mm above the model's base",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's flat face, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cube",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.42808428,
+      "cast_g": 34.981293,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 30682,
+          "volume_cm3": 23.18896,
+          "size_mm": [
+            42.239998,
+            42.239998,
+            21.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 30520,
+          "volume_cm3": 24.03322,
+          "size_mm": [
+            42.239998,
+            42.239998,
+            35.410027
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12,
+          "volume_cm3": 27.653196,
+          "size_mm": [
+            30.24,
+            30.24,
+            30.24
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's flat face, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cube",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 1.555928,
+      "cast_g": 34.981293,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 25352,
+          "volume_cm3": 18.840366,
+          "size_mm": [
+            54.64,
+            54.64,
+            23.32
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 24486,
+          "volume_cm3": 17.749603,
+          "size_mm": [
+            54.64,
+            54.64,
+            21.24
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12,
+          "volume_cm3": 27.653196,
+          "size_mm": [
+            30.24,
+            30.24,
+            30.24
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 4 vents",
+        "Pour hole enters the model's flat face, from the top",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cube",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.03421737,
+      "cast_g": 34.981293,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 1048,
+          "volume_cm3": 11.690727,
+          "size_mm": [
+            21.119999,
+            42.239998,
+            21.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 1050,
+          "volume_cm3": 11.690727,
+          "size_mm": [
+            21.119999,
+            42.239998,
+            21.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 816,
+          "volume_cm3": 11.960849,
+          "size_mm": [
+            21.119999,
+            42.239998,
+            23.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 816,
+          "volume_cm3": 11.960849,
+          "size_mm": [
+            21.119999,
+            42.239998,
+            23.119999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12,
+          "volume_cm3": 27.653196,
+          "size_mm": [
+            30.24,
+            30.24,
+            30.24
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 15.1 mm and across the X axis; 4 + 0 keys, 4 vents",
+        "Pour hole enters the model's flat face, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cube",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.000231389,
+      "cast_g": 47.52,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 28,
+          "volume_cm3": 32.253124,
+          "size_mm": [
+            42.0,
+            42.0,
+            33.58
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12,
+          "volume_cm3": 27.0,
+          "size_mm": [
+            30.000004,
+            30.0,
+            30.000002
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cube",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.002920173,
+      "cast_g": 31.655117,
+      "silicone_g": 57.17535,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 27.95012,
+          "size_mm": [
+            48.550003,
+            48.550003,
+            48.15
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 11.056103,
+          "size_mm": [
+            54.550003,
+            54.550003,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 188,
+          "volume_cm3": 27.632294,
+          "size_mm": [
+            30.150002,
+            30.15,
+            38.15
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 236,
+          "volume_cm3": 47.30867,
+          "size_mm": [
+            42.15,
+            42.15,
+            42.15
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's flat face, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cube",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 5.8580704,
+      "cast_g": 29.06994,
+      "silicone_g": 53.313457,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 146858,
+          "volume_cm3": 25.90653,
+          "size_mm": [
+            65.9,
+            65.9,
+            24.95
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 147568,
+          "volume_cm3": 26.39143,
+          "size_mm": [
+            65.9,
+            65.9,
+            27.382
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 172,
+          "volume_cm3": 28.375658,
+          "size_mm": [
+            30.3,
+            30.3,
+            50.1
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 70774,
+          "volume_cm3": 44.060707,
+          "size_mm": [
+            42.3,
+            42.3,
+            42.3
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the top",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.0239068,
+      "cast_g": 18.724283,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 2300,
+          "volume_cm3": 25.135061,
+          "size_mm": [
+            52.32,
+            52.32,
+            12.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 2136,
+          "volume_cm3": 25.59448,
+          "size_mm": [
+            52.32,
+            52.32,
+            14.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 768,
+          "volume_cm3": 14.8018055,
+          "size_mm": [
+            40.32,
+            40.32,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 6.0 mm above the model's base",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.25585943,
+      "cast_g": 18.724283,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 11460,
+          "volume_cm3": 25.135061,
+          "size_mm": [
+            52.32,
+            52.32,
+            12.048004
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 11310,
+          "volume_cm3": 25.59448,
+          "size_mm": [
+            52.32,
+            52.32,
+            14.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 768,
+          "volume_cm3": 14.8018055,
+          "size_mm": [
+            40.32,
+            40.32,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 2.0294533,
+      "cast_g": 18.724283,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 34870,
+          "volume_cm3": 16.692415,
+          "size_mm": [
+            64.72,
+            64.72,
+            14.248001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 34368,
+          "volume_cm3": 15.543261,
+          "size_mm": [
+            64.72,
+            64.72,
+            12.167999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 768,
+          "volume_cm3": 14.8018055,
+          "size_mm": [
+            40.32,
+            40.32,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 0 vents",
+        "Pour hole enters the model's flat face, from the top",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.04166114,
+      "cast_g": 18.724283,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 2006,
+          "volume_cm3": 12.545923,
+          "size_mm": [
+            26.16,
+            52.32,
+            12.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 1998,
+          "volume_cm3": 12.625457,
+          "size_mm": [
+            28.16,
+            52.32,
+            12.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 1914,
+          "volume_cm3": 12.775633,
+          "size_mm": [
+            26.16,
+            52.32,
+            14.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 1914,
+          "volume_cm3": 12.855167,
+          "size_mm": [
+            28.16,
+            52.32,
+            14.048
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 768,
+          "volume_cm3": 14.8018055,
+          "size_mm": [
+            40.32,
+            40.32,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 6.0 mm and across the X axis; 4 + 4 keys, 0 vents",
+        "Pour hole enters the model's flat face, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.00425459,
+      "cast_g": 25.43582,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 908,
+          "volume_cm3": 27.694334,
+          "size_mm": [
+            52.0,
+            52.0,
+            15.58
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 768,
+          "volume_cm3": 14.45217,
+          "size_mm": [
+            40.0,
+            40.0,
+            12.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "19% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.005951176,
+      "cast_g": 16.943893,
+      "silicone_g": 61.30387,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 21.316154,
+          "size_mm": [
+            58.600002,
+            58.600002,
+            30.060001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 16.265526,
+          "size_mm": [
+            64.600006,
+            64.600006,
+            5.000001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 1038,
+          "volume_cm3": 14.895303,
+          "size_mm": [
+            40.2,
+            40.2,
+            20.060003
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 1154,
+          "volume_cm3": 50.720673,
+          "size_mm": [
+            52.2,
+            52.2,
+            24.060001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's flat face, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "puck",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 6.994401,
+      "cast_g": 15.56014,
+      "silicone_g": 38.067036,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 124946,
+          "volume_cm3": 23.91885,
+          "size_mm": [
+            76.0,
+            76.0,
+            15.860001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 125140,
+          "volume_cm3": 24.399675,
+          "size_mm": [
+            76.0,
+            76.0,
+            18.292
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 924,
+          "volume_cm3": 15.447618,
+          "size_mm": [
+            40.4,
+            40.4,
+            31.92
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 120402,
+          "volume_cm3": 31.46036,
+          "size_mm": [
+            52.4,
+            52.4,
+            24.12
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the top",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.030409409,
+      "cast_g": 6.161684,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 3072,
+          "volume_cm3": 22.562918,
+          "size_mm": [
+            52.32,
+            52.32,
+            9.276001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 2890,
+          "volume_cm3": 18.633486,
+          "size_mm": [
+            52.32,
+            52.32,
+            9.764
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 1572,
+          "volume_cm3": 4.870897,
+          "size_mm": [
+            40.32,
+            40.32,
+            5.04
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 1.8 mm above the model's base",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.19534257,
+      "cast_g": 6.161684,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 6156,
+          "volume_cm3": 22.562914,
+          "size_mm": [
+            52.32,
+            52.32,
+            9.276001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 5940,
+          "volume_cm3": 18.63349,
+          "size_mm": [
+            52.32,
+            52.32,
+            9.764
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 1572,
+          "volume_cm3": 4.870897,
+          "size_mm": [
+            40.32,
+            40.32,
+            5.04
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)",
+        "Removed 2 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 1.5307586,
+      "cast_g": 6.161684,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 41430,
+          "volume_cm3": 14.174664,
+          "size_mm": [
+            64.72,
+            64.72,
+            7.476
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 22388,
+          "volume_cm3": 14.459702,
+          "size_mm": [
+            64.72,
+            64.72,
+            11.884
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 1572,
+          "volume_cm3": 4.870897,
+          "size_mm": [
+            40.32,
+            40.32,
+            5.04
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 4 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.057108182,
+      "cast_g": 6.161684,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 2420,
+          "volume_cm3": 11.259852,
+          "size_mm": [
+            26.16,
+            52.32,
+            9.276001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 2422,
+          "volume_cm3": 11.339386,
+          "size_mm": [
+            28.16,
+            52.32,
+            9.276001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 2066,
+          "volume_cm3": 9.333196,
+          "size_mm": [
+            26.16,
+            52.32,
+            9.764
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 2526,
+          "volume_cm3": 9.336611,
+          "size_mm": [
+            28.16,
+            52.32,
+            9.764
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 1572,
+          "volume_cm3": 4.870897,
+          "size_mm": [
+            40.32,
+            40.32,
+            5.04
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 1.8 mm and across the X axis; 4 + 4 keys, 4 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.010165457,
+      "cast_g": 8.37028,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 1716,
+          "volume_cm3": 18.467154,
+          "size_mm": [
+            52.0,
+            52.0,
+            8.580003
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 1572,
+          "volume_cm3": 4.755841,
+          "size_mm": [
+            40.0,
+            40.0,
+            5.000003
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "6% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.008544611,
+      "cast_g": 5.5758033,
+      "silicone_g": 50.0185,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 16.327492,
+          "size_mm": [
+            58.600002,
+            58.600002,
+            23.025
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 16.265522,
+          "size_mm": [
+            64.600006,
+            64.600006,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 1748,
+          "volume_cm3": 5.052801,
+          "size_mm": [
+            40.2,
+            40.2,
+            13.025
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 1796,
+          "volume_cm3": 41.393917,
+          "size_mm": [
+            52.2,
+            52.2,
+            17.025
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's flat face, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "coin",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 6.2822633,
+      "cast_g": 5.120445,
+      "silicone_g": 31.757868,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 124148,
+          "volume_cm3": 22.367193,
+          "size_mm": [
+            76.0,
+            76.0,
+            13.0825
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 103062,
+          "volume_cm3": 21.727474,
+          "size_mm": [
+            76.0,
+            76.0,
+            13.9995
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 1748,
+          "volume_cm3": 5.45748,
+          "size_mm": [
+            40.4,
+            40.4,
+            24.85
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 107816,
+          "volume_cm3": 26.24617,
+          "size_mm": [
+            52.4,
+            52.4,
+            17.050001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.027315268,
+      "cast_g": 8.088612,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 2852,
+          "volume_cm3": 30.24767,
+          "size_mm": [
+            36.192,
+            51.513596,
+            18.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 2832,
+          "volume_cm3": 30.406736,
+          "size_mm": [
+            36.192,
+            51.513596,
+            20.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.3941593,
+          "size_mm": [
+            24.192001,
+            39.513596,
+            24.191998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 12.1 mm above the model's base",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.17896885,
+      "cast_g": 8.088612,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 9356,
+          "volume_cm3": 30.24767,
+          "size_mm": [
+            36.192,
+            51.513596,
+            18.096132
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 9376,
+          "volume_cm3": 30.406736,
+          "size_mm": [
+            36.192,
+            51.513596,
+            20.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.3941593,
+          "size_mm": [
+            24.192001,
+            39.513596,
+            24.191998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 2.0870197,
+      "cast_g": 8.088612,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 43990,
+          "volume_cm3": 12.66089,
+          "size_mm": [
+            48.592003,
+            63.913597,
+            16.296
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 43870,
+          "volume_cm3": 12.696433,
+          "size_mm": [
+            48.592003,
+            63.913597,
+            18.216
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.3941593,
+          "size_mm": [
+            24.192001,
+            39.513596,
+            24.191998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "Stand it in a box of rice or sand while pouring",
+        "Removed 1 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.0564265,
+      "cast_g": 8.088612,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 2228,
+          "volume_cm3": 14.801497,
+          "size_mm": [
+            36.192,
+            25.756798,
+            18.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 2448,
+          "volume_cm3": 15.481719,
+          "size_mm": [
+            36.192,
+            27.756798,
+            18.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 2208,
+          "volume_cm3": 14.88103,
+          "size_mm": [
+            36.192,
+            25.756798,
+            20.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 2440,
+          "volume_cm3": 15.561252,
+          "size_mm": [
+            36.192,
+            27.756798,
+            20.095999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.3941593,
+          "size_mm": [
+            24.192001,
+            39.513596,
+            24.191998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 12.1 mm and across the Y axis; 4 + 4 keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.019277176,
+      "cast_g": 10.987898,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 2070,
+          "volume_cm3": 49.208794,
+          "size_mm": [
+            36.0,
+            36.0,
+            42.780003
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 2048,
+          "volume_cm3": 6.243123,
+          "size_mm": [
+            24.0,
+            24.0,
+            39.200005
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "19% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.011525611,
+      "cast_g": 7.319511,
+      "silicone_g": 73.19473,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 28.887184,
+          "size_mm": [
+            42.52,
+            42.52,
+            57.396
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 8.415262,
+          "size_mm": [
+            48.52,
+            48.52,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 2222,
+          "volume_cm3": 6.562505,
+          "size_mm": [
+            24.119999,
+            24.119999,
+            47.396
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 2270,
+          "volume_cm3": 60.547825,
+          "size_mm": [
+            36.12,
+            36.12,
+            51.396
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's flat face, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "pawn",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 8.220194,
+      "cast_g": 6.721748,
+      "silicone_g": 30.021008,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 134430,
+          "volume_cm3": 20.445005,
+          "size_mm": [
+            59.84,
+            75.19199,
+            21.92
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 133922,
+          "volume_cm3": 20.323788,
+          "size_mm": [
+            59.84,
+            75.19199,
+            24.352001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 2206,
+          "volume_cm3": 6.9898267,
+          "size_mm": [
+            24.24,
+            59.391994,
+            24.239998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 116948,
+          "volume_cm3": 24.81075,
+          "size_mm": [
+            36.239998,
+            51.591995,
+            36.239998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole",
+        "Removed 1 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.046867404,
+      "cast_g": 10.14775,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 4726,
+          "volume_cm3": 29.165163,
+          "size_mm": [
+            54.936005,
+            54.935997,
+            11.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 3858,
+          "volume_cm3": 30.225634,
+          "size_mm": [
+            54.936005,
+            54.935997,
+            13.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4096,
+          "volume_cm3": 8.021937,
+          "size_mm": [
+            42.336002,
+            42.335995,
+            10.08
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 5.0 mm above the model's base",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.26958084,
+      "cast_g": 10.14775,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 14862,
+          "volume_cm3": 29.165163,
+          "size_mm": [
+            54.936005,
+            54.935997,
+            11.340015
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 14092,
+          "volume_cm3": 30.225634,
+          "size_mm": [
+            54.936005,
+            54.935997,
+            13.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4096,
+          "volume_cm3": 8.021937,
+          "size_mm": [
+            42.336002,
+            42.335995,
+            10.08
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 1.911693,
+      "cast_g": 10.14775,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 41764,
+          "volume_cm3": 17.826714,
+          "size_mm": [
+            66.736,
+            66.73599,
+            13.239963
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 47174,
+          "volume_cm3": 15.724028,
+          "size_mm": [
+            66.736,
+            66.73599,
+            11.159963
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4096,
+          "volume_cm3": 8.021937,
+          "size_mm": [
+            42.336002,
+            42.335995,
+            10.08
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 4 vents",
+        "Pour hole enters the model's highest point, from the top",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.08288233,
+      "cast_g": 10.14775,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 3474,
+          "volume_cm3": 14.243963,
+          "size_mm": [
+            27.468002,
+            54.935997,
+            11.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 3234,
+          "volume_cm3": 14.9600315,
+          "size_mm": [
+            29.468002,
+            54.935997,
+            11.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 2836,
+          "volume_cm3": 15.092465,
+          "size_mm": [
+            27.468002,
+            54.935997,
+            13.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 2834,
+          "volume_cm3": 15.171999,
+          "size_mm": [
+            29.468002,
+            54.935997,
+            13.34
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4096,
+          "volume_cm3": 8.021937,
+          "size_mm": [
+            42.336002,
+            42.335995,
+            10.08
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 5.0 mm and across the X axis; 4 + 4 keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.041264497,
+      "cast_g": 13.785116,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 4136,
+          "volume_cm3": 42.172394,
+          "size_mm": [
+            54.495316,
+            54.46204,
+            16.848392
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4096,
+          "volume_cm3": 7.832452,
+          "size_mm": [
+            41.895313,
+            41.862038,
+            13.088392
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "The model has no flat side to leave open, so most of it is buried: an open-face mold does not suit it",
+        "48% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.017809048,
+      "cast_g": 9.182858,
+      "silicone_g": 68.50298,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 31.852535,
+          "size_mm": [
+            60.61,
+            28.45,
+            60.21
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 7.96231,
+          "size_mm": [
+            66.61,
+            34.45,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 4298,
+          "volume_cm3": 8.184831,
+          "size_mm": [
+            42.21,
+            10.050001,
+            50.21
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 4454,
+          "volume_cm3": 56.670353,
+          "size_mm": [
+            54.21,
+            22.050001,
+            54.21
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's highest point, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "torus",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 7.0496693,
+      "cast_g": 8.43292,
+      "silicone_g": 36.99708,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 134502,
+          "volume_cm3": 24.557644,
+          "size_mm": [
+            78.01218,
+            78.01218,
+            14.849999
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 134512,
+          "volume_cm3": 25.039322,
+          "size_mm": [
+            78.01218,
+            78.01218,
+            17.282
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 4298,
+          "volume_cm3": 8.636929,
+          "size_mm": [
+            42.42,
+            42.419994,
+            29.899998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 123306,
+          "volume_cm3": 30.576097,
+          "size_mm": [
+            54.407146,
+            54.407143,
+            22.099997
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's highest point, from the top",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.038240835,
+      "cast_g": 18.19073,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 4674,
+          "volume_cm3": 207.80164,
+          "size_mm": [
+            74.9484,
+            62.550003,
+            46.77174
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 2622,
+          "volume_cm3": 51.072285,
+          "size_mm": [
+            74.9484,
+            62.550003,
+            14.324759
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3002,
+          "volume_cm3": 14.380022,
+          "size_mm": [
+            57.7584,
+            45.36,
+            41.328
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 3.2 mm above the model's base",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)"
+      ],
+      "warnings": [
+        "43% of the surface locks into a flat cut: use the shaped cut, more parts or silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.51700944,
+      "cast_g": 18.19073,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 37406,
+          "volume_cm3": 141.3118,
+          "size_mm": [
+            74.9484,
+            62.550003,
+            45.993984
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 38238,
+          "volume_cm3": 116.961876,
+          "size_mm": [
+            74.9484,
+            62.550003,
+            49.916138
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3002,
+          "volume_cm3": 14.380022,
+          "size_mm": [
+            57.7584,
+            45.36,
+            41.328
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)",
+        "Removed 88 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 3.2563198,
+      "cast_g": 18.19073,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 110408,
+          "volume_cm3": 62.357388,
+          "size_mm": [
+            86.77564,
+            74.36637,
+            42.37674
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 13950,
+          "volume_cm3": 20.042866,
+          "size_mm": [
+            86.77564,
+            74.36637,
+            13.271261
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3002,
+          "volume_cm3": 14.380022,
+          "size_mm": [
+            57.7584,
+            45.36,
+            41.328
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 0 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.07050347,
+      "cast_g": 18.19073,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 4270,
+          "volume_cm3": 104.31593,
+          "size_mm": [
+            37.4742,
+            62.550003,
+            46.77174
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 2142,
+          "volume_cm3": 103.523254,
+          "size_mm": [
+            40.0527,
+            62.550003,
+            46.77174
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 2012,
+          "volume_cm3": 26.587029,
+          "size_mm": [
+            37.4742,
+            62.550003,
+            14.324759
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 2446,
+          "volume_cm3": 24.522802,
+          "size_mm": [
+            40.0527,
+            62.550003,
+            14.324759
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3002,
+          "volume_cm3": 14.380022,
+          "size_mm": [
+            57.7584,
+            45.36,
+            41.328
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 3.2 mm and across the X axis; 4 + 4 keys, 0 vents",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.026414892,
+      "cast_g": 24.711018,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 3144,
+          "volume_cm3": 199.70694,
+          "size_mm": [
+            74.49,
+            62.190002,
+            46.137005
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3002,
+          "volume_cm3": 14.040351,
+          "size_mm": [
+            57.3,
+            45.0,
+            41.000008
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "46% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.014706343,
+      "cast_g": 16.46107,
+      "silicone_g": 238.84152,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 50.475445,
+          "size_mm": [
+            75.9865,
+            63.625,
+            59.204998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 23.073946,
+          "size_mm": [
+            81.9865,
+            69.625,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 3194,
+          "volume_cm3": 14.477274,
+          "size_mm": [
+            57.5865,
+            45.225,
+            49.204998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 3274,
+          "volume_cm3": 197.446,
+          "size_mm": [
+            69.5865,
+            57.225,
+            53.204998
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's flat face, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "cup",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 8.056037,
+      "cast_g": 15.116748,
+      "silicone_g": 104.18501,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 238824,
+          "volume_cm3": 69.32068,
+          "size_mm": [
+            98.09142,
+            85.671814,
+            48.052486
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 45620,
+          "volume_cm3": 29.708736,
+          "size_mm": [
+            98.09142,
+            85.671814,
+            15.389512
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 3162,
+          "volume_cm3": 15.023319,
+          "size_mm": [
+            57.873,
+            45.45,
+            61.21
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 134108,
+          "volume_cm3": 86.10331,
+          "size_mm": [
+            69.85913,
+            57.4435,
+            53.41
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the bottom (turn the mold over to pour)",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.10498249,
+      "cast_g": 19.916683,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 7768,
+          "volume_cm3": 96.65453,
+          "size_mm": [
+            60.72986,
+            78.479996,
+            22.079014
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 9380,
+          "volume_cm3": 101.784256,
+          "size_mm": [
+            60.72986,
+            78.479996,
+            25.798157
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.744413,
+          "size_mm": [
+            42.72986,
+            60.479996,
+            27.17717
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 14.1 mm above the model's base",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.34680596,
+      "cast_g": 19.916683,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 25196,
+          "volume_cm3": 96.660545,
+          "size_mm": [
+            60.72986,
+            78.479996,
+            22.103996
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 26798,
+          "volume_cm3": 101.778244,
+          "size_mm": [
+            60.72986,
+            78.479996,
+            25.798157
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.744413,
+          "size_mm": [
+            42.72986,
+            60.479996,
+            27.17717
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 2.3615782,
+      "cast_g": 19.916683,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 40866,
+          "volume_cm3": 23.909622,
+          "size_mm": [
+            72.7203,
+            90.479996,
+            17.270563
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 44140,
+          "volume_cm3": 24.436409,
+          "size_mm": [
+            72.7203,
+            90.479996,
+            20.21541
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.744413,
+          "size_mm": [
+            42.72986,
+            60.479996,
+            27.17717
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.17494027,
+      "cast_g": 19.916683,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 4256,
+          "volume_cm3": 46.594307,
+          "size_mm": [
+            60.72986,
+            39.239998,
+            22.079014
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 5338,
+          "volume_cm3": 50.110996,
+          "size_mm": [
+            60.72986,
+            41.94,
+            22.079014
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 5210,
+          "volume_cm3": 49.161274,
+          "size_mm": [
+            60.72986,
+            39.239998,
+            25.798157
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 6012,
+          "volume_cm3": 52.67376,
+          "size_mm": [
+            60.72986,
+            41.94,
+            25.798157
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.744413,
+          "size_mm": [
+            42.72986,
+            60.479996,
+            27.17717
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 14.1 mm and across the Y axis; 4 + 4 keys, 0 vents",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.26399145,
+      "cast_g": 27.055632,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 12366,
+          "volume_cm3": 162.15498,
+          "size_mm": [
+            60.39073,
+            44.96148,
+            65.380005
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 12106,
+          "volume_cm3": 15.372517,
+          "size_mm": [
+            42.39073,
+            26.961481,
+            60.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "36% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.0552635,
+      "cast_g": 18.022917,
+      "silicone_g": 167.60168,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 50.16161,
+          "size_mm": [
+            61.002686,
+            45.49629,
+            78.3
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 13.065797,
+          "size_mm": [
+            67.002686,
+            51.49629,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 12282,
+          "volume_cm3": 15.829524,
+          "size_mm": [
+            42.602684,
+            27.096287,
+            68.3
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 12330,
+          "volume_cm3": 138.57011,
+          "size_mm": [
+            54.602684,
+            39.096287,
+            72.3
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's flat face, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "snowman",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 7.465646,
+      "cast_g": 16.551039,
+      "silicone_g": 50.288292,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 103160,
+          "volume_cm3": 35.047737,
+          "size_mm": [
+            84.008255,
+            101.79999,
+            22.903046
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 109332,
+          "volume_cm3": 35.68736,
+          "size_mm": [
+            84.008255,
+            101.79999,
+            26.355171
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 12266,
+          "volume_cm3": 16.395847,
+          "size_mm": [
+            42.81464,
+            80.399994,
+            27.231092
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 105606,
+          "volume_cm3": 41.56057,
+          "size_mm": [
+            54.80778,
+            72.59999,
+            39.22278
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's flat face, from the side (stand the mold on end to pour)",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole",
+        "Removed 2 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [
+        "No clear spot for a separate silicone pour hole: pour through the stem gap"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.051335722,
+      "cast_g": 67.641914,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 4718,
+          "volume_cm3": 583.8626,
+          "size_mm": [
+            105.9175,
+            160.28638,
+            36.143112
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 3788,
+          "volume_cm3": 512.5642,
+          "size_mm": [
+            105.9175,
+            160.28638,
+            36.712418
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 53.471867,
+          "size_mm": [
+            69.15457,
+            123.52345,
+            31.0926
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 13.3 mm above the model's base",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [
+        "3% of the surface locks into a flat cut: use the shaped cut, more parts or silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.41380107,
+      "cast_g": 67.641914,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 35922,
+          "volume_cm3": 579.1943,
+          "size_mm": [
+            105.9175,
+            160.28638,
+            37.04405
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 35264,
+          "volume_cm3": 517.2326,
+          "size_mm": [
+            105.9175,
+            160.28638,
+            45.00812
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 53.471867,
+          "size_mm": [
+            69.15457,
+            123.52345,
+            31.0926
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 1.3629405,
+      "cast_g": 67.641914,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 29706,
+          "volume_cm3": 69.034706,
+          "size_mm": [
+            113.516846,
+            167.87808,
+            25.959745
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 26694,
+          "volume_cm3": 63.570347,
+          "size_mm": [
+            113.516846,
+            167.87808,
+            19.440731
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 53.471867,
+          "size_mm": [
+            69.15457,
+            123.52345,
+            31.0926
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 4 vents",
+        "Pour hole enters the model's highest point, from the top",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.086264074,
+      "cast_g": 67.641914,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 4072,
+          "volume_cm3": 294.009,
+          "size_mm": [
+            105.9175,
+            80.14319,
+            36.143112
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 2650,
+          "volume_cm3": 289.84958,
+          "size_mm": [
+            105.9175,
+            85.14319,
+            36.143112
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 3196,
+          "volume_cm3": 259.6698,
+          "size_mm": [
+            105.9175,
+            80.14319,
+            36.712418
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 2452,
+          "volume_cm3": 252.89038,
+          "size_mm": [
+            105.9175,
+            85.14319,
+            36.712418
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 53.471867,
+          "size_mm": [
+            69.15457,
+            123.52345,
+            31.0926
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 13.3 mm and across the Y axis; 4 + 4 keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.047952976,
+      "cast_g": 91.88749,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 3462,
+          "volume_cm3": 480.02786,
+          "size_mm": [
+            87.163345,
+            146.5431,
+            41.668274
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 3434,
+          "volume_cm3": 52.2088,
+          "size_mm": [
+            63.16335,
+            122.543106,
+            34.488274
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "The model has no flat side to leave open, so most of it is buried: an open-face mold does not suit it",
+        "48% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.017314684,
+      "cast_g": 61.210217,
+      "silicone_g": 504.82605,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 69.77751,
+          "size_mm": [
+            87.348755,
+            141.55582,
+            49.00006
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 59.947514,
+          "size_mm": [
+            93.348755,
+            147.55582,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 3604,
+          "volume_cm3": 53.238976,
+          "size_mm": [
+            68.94875,
+            123.15582,
+            39.00006
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 3716,
+          "volume_cm3": 417.2679,
+          "size_mm": [
+            80.94875,
+            135.15582,
+            43.00006
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's highest point, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hand",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 3.894267,
+      "cast_g": 56.211365,
+      "silicone_g": 128.13516,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 69626,
+          "volume_cm3": 87.35329,
+          "size_mm": [
+            124.8691,
+            179.35214,
+            27.3583
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 63602,
+          "volume_cm3": 85.02549,
+          "size_mm": [
+            124.8691,
+            179.35214,
+            25.586922
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 3600,
+          "volume_cm3": 54.36587,
+          "size_mm": [
+            69.29179,
+            123.76853,
+            50.94704
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 61040,
+          "volume_cm3": 105.89682,
+          "size_mm": [
+            81.256775,
+            135.74005,
+            42.84867
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's highest point, from the top",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole",
+        "Removed 1 tiny loose slivers left by the cuts"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 0.000008512,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 0.000001147,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 4.68e-7,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 4.31e-7,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 3.59e-7,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 3.42e-7,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "hollow_ball",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": false,
+      "error": "refused: 1 sealed hollow space(s) inside: a cast fills from outside only. Make it solid, or add a core and a hole; 37.7% of the surface is trapped for any two-part rigid mold (undercuts)",
+      "seconds": 3.29e-7,
+      "cast_g": 0.0,
+      "silicone_g": 0.0,
+      "parts": [],
+      "notes": [],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "block",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.050459854,
+      "cast_g": 14.612224,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 4628,
+          "volume_cm3": 35.050877,
+          "size_mm": [
+            57.552002,
+            57.552002,
+            12.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 3928,
+          "volume_cm3": 36.127705,
+          "size_mm": [
+            57.552002,
+            57.552002,
+            14.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4100,
+          "volume_cm3": 11.551165,
+          "size_mm": [
+            44.352,
+            44.352,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flat parting 6.0 mm above the model's base",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "contoured",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.31816274,
+      "cast_g": 14.612224,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top half",
+          "role": "Mold",
+          "triangles": 21658,
+          "volume_cm3": 35.050945,
+          "size_mm": [
+            57.552002,
+            57.552002,
+            12.716214
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom half",
+          "role": "Mold",
+          "triangles": 21008,
+          "volume_cm3": 36.127632,
+          "size_mm": [
+            57.552002,
+            57.552002,
+            14.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4100,
+          "volume_cm3": 11.551165,
+          "size_mm": [
+            44.352,
+            44.352,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Parting surface follows the model's outline",
+        "4 registration keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "shell",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 2.0373104,
+      "cast_g": 14.612224,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top shell",
+          "role": "Mold",
+          "triangles": 43308,
+          "volume_cm3": 19.260252,
+          "size_mm": [
+            68.733345,
+            68.733345,
+            14.248
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom shell",
+          "role": "Mold",
+          "triangles": 48582,
+          "volume_cm3": 17.22388,
+          "size_mm": [
+            68.733345,
+            68.733345,
+            12.168
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4100,
+          "volume_cm3": 11.551165,
+          "size_mm": [
+            44.352,
+            44.352,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "4.2 mm shell, 4 bolt holes for M3 (3.4 mm), 4 vents",
+        "Pour hole enters the model's highest point, from the top",
+        "Stand it in a box of rice or sand while pouring"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "multipart",
+      "material": "epoxy",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.08462454,
+      "cast_g": 14.612224,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Top, side A",
+          "role": "Mold",
+          "triangles": 3310,
+          "volume_cm3": 17.108028,
+          "size_mm": [
+            28.776001,
+            57.552002,
+            12.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Top, side B",
+          "role": "Mold",
+          "triangles": 3136,
+          "volume_cm3": 17.984188,
+          "size_mm": [
+            30.776001,
+            57.552002,
+            12.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side A",
+          "role": "Mold",
+          "triangles": 2870,
+          "volume_cm3": 18.044758,
+          "size_mm": [
+            28.776001,
+            57.552002,
+            14.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Bottom, side B",
+          "role": "Mold",
+          "triangles": 2870,
+          "volume_cm3": 18.12429,
+          "size_mm": [
+            30.776001,
+            57.552002,
+            14.648001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4100,
+          "volume_cm3": 11.551165,
+          "size_mm": [
+            44.352,
+            44.352,
+            12.096001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Split at 6.0 mm and across the X axis; 4 + 4 keys, 4 vents",
+        "Pour hole enters the model's highest point, from the top"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "openface",
+      "material": "plaster",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.04113749,
+      "cast_g": 19.849842,
+      "silicone_g": 0.0,
+      "parts": [
+        {
+          "name": "Open mold",
+          "role": "Mold",
+          "triangles": 4140,
+          "volume_cm3": 50.71773,
+          "size_mm": [
+            57.094074,
+            57.094074,
+            19.018724
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Cast (preview)",
+          "role": "Cast",
+          "triangles": 4100,
+          "volume_cm3": 11.278319,
+          "size_mm": [
+            43.894073,
+            43.894073,
+            15.078724
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "Flattest side of the model faces up as the open top; pour to the rim"
+      ],
+      "warnings": [
+        "The model has no flat side to leave open, so most of it is buried: an open-face mold does not suit it",
+        "48% of the surface overhangs: a rigid open mold won't release it, use silicone"
+      ],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "pourbox",
+      "material": "soap_mp",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 0.018180799,
+      "cast_g": 13.222826,
+      "silicone_g": 77.87983,
+      "parts": [
+        {
+          "name": "Box walls",
+          "role": "Mold",
+          "triangles": 32,
+          "volume_cm3": 22.862923,
+          "size_mm": [
+            62.620003,
+            62.620003,
+            30.060001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Base",
+          "role": "Mold",
+          "triangles": 188,
+          "volume_cm3": 18.632093,
+          "size_mm": [
+            68.62,
+            68.62,
+            5.0
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 4340,
+          "volume_cm3": 11.682681,
+          "size_mm": [
+            44.22,
+            44.22,
+            20.060001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone (pour)",
+          "role": "Silicone",
+          "triangles": 4490,
+          "volume_cm3": 64.41981,
+          "size_mm": [
+            56.22,
+            56.22,
+            24.060001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm of silicone all round; the stem leaves the pour hole",
+        "Pour hole enters the model's highest point, from the top",
+        "Print the master, push its stem into the base socket, slide the walls over the base, seal the seam, pour silicone",
+        "Once cured, cut the silicone block open along one side to take the master out"
+      ],
+      "warnings": [],
+      "problems": []
+    },
+    {
+      "sample": "broken_ring",
+      "kind": "mother",
+      "material": "casting_wax",
+      "printer": "bambu_x1",
+      "ok": true,
+      "error": null,
+      "seconds": 6.926014,
+      "cast_g": 12.142961,
+      "silicone_g": 41.66303,
+      "parts": [
+        {
+          "name": "Mother top",
+          "role": "Mold",
+          "triangles": 130618,
+          "volume_cm3": 26.128716,
+          "size_mm": [
+            80.04,
+            80.04,
+            15.860001
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Mother bottom",
+          "role": "Mold",
+          "triangles": 131036,
+          "volume_cm3": 26.61,
+          "size_mm": [
+            80.04,
+            80.04,
+            18.292
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Master with stem",
+          "role": "Master",
+          "triangles": 4298,
+          "volume_cm3": 12.18666,
+          "size_mm": [
+            44.44,
+            44.44,
+            31.92
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        },
+        {
+          "name": "Silicone glove (pour)",
+          "role": "Silicone",
+          "triangles": 120552,
+          "volume_cm3": 34.432255,
+          "size_mm": [
+            56.4256,
+            56.4256,
+            24.119968
+          ],
+          "closed": true,
+          "pieces": 1,
+          "fits_bed": true
+        }
+      ],
+      "notes": [
+        "6 mm silicone layer inside a 3.8 mm printed mother mold with an M3 bolt flange",
+        "Pour hole enters the model's highest point, from the top",
+        "1) Print the mother halves and the master. 2) Bolt the halves round the master, stem up through the top hole. 3) Pour silicone through the large hole until it shows at the vents. 4) Cure, open, cut the glove along the parting line, take the master out. 5) Put the glove back in the mother and cast through the stem hole"
+      ],
+      "warnings": [],
+      "problems": []
+    }
+  ]
+}

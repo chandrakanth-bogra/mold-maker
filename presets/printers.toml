@@ -1,0 +1,72 @@
+# Printer profiles. bed = [x, y, z] in mm.
+# clearance_mm: gap added to sockets and stems so parts fit together.
+
+[[printer]]
+id = "fdm_generic"
+name = "FDM, 0.4 mm nozzle (generic)"
+tech = "fdm"
+bed = [220.0, 220.0, 250.0]
+clearance_mm = 0.3
+min_wall_mm = 1.6
+layer_mm = 0.2
+notes = ["Print each mold half parting face down; no supports needed in a block mold", "4 or more walls and 30% infill keep the cavity sealed"]
+
+[[printer]]
+id = "bambu_x1"
+name = "Bambu Lab X1 / P1 (FDM)"
+tech = "fdm"
+bed = [256.0, 256.0, 256.0]
+clearance_mm = 0.25
+min_wall_mm = 1.6
+layer_mm = 0.16
+notes = ["Parting face down on a textured plate", "4 walls, 0.16 mm layers for a smoother cavity"]
+
+[[printer]]
+id = "prusa_mk4"
+name = "Prusa MK4 (FDM)"
+tech = "fdm"
+bed = [250.0, 210.0, 220.0]
+clearance_mm = 0.25
+min_wall_mm = 1.6
+layer_mm = 0.15
+notes = ["Parting face down", "4 walls"]
+
+[[printer]]
+id = "ender3"
+name = "Creality Ender 3 (FDM)"
+tech = "fdm"
+bed = [220.0, 220.0, 250.0]
+clearance_mm = 0.35
+min_wall_mm = 1.6
+layer_mm = 0.2
+notes = ["Parting face down", "Check first layer: a warped parting face leaks"]
+
+[[printer]]
+id = "resin_generic"
+name = "Resin MSLA (generic)"
+tech = "resin"
+bed = [218.0, 123.0, 220.0]
+clearance_mm = 0.1
+min_wall_mm = 1.2
+layer_mm = 0.05
+notes = ["Tilt halves 30 to 45 degrees with supports on the outside faces only", "Wash and post-cure fully before casting platinum silicone"]
+
+[[printer]]
+id = "saturn4_ultra"
+name = "Elegoo Saturn 4 Ultra (resin)"
+tech = "resin"
+bed = [218.0, 122.0, 220.0]
+clearance_mm = 0.1
+min_wall_mm = 1.2
+layer_mm = 0.05
+notes = ["Tilt halves, supports on outside faces only", "Post-cure fully"]
+
+[[printer]]
+id = "form4"
+name = "Formlabs Form 4 (resin)"
+tech = "resin"
+bed = [200.0, 125.0, 210.0]
+clearance_mm = 0.08
+min_wall_mm = 1.0
+layer_mm = 0.05
+notes = ["Tilt halves, supports on outside faces only", "Post-cure fully"]

@@ -1,0 +1,20 @@
+[package]
+name = "mold-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "Command line mold maker: check a model, build molds, render screenshots"
+
+[[bin]]
+name = "mold"
+path = "src/main.rs"
+
+[dependencies]
+mold-core = { path = "../mold-core" }
+mold-manifold = { path = "../mold-manifold" }
+mold-render = { path = "../mold-render" }
+glam.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+image = { version = "0.25", default-features = false, features = ["png"] }

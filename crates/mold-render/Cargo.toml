@@ -1,0 +1,15 @@
+[package]
+name = "mold-render"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+description = "wgpu mesh renderer shared by the app and the headless screenshot tool"
+
+[dependencies]
+mold-core = { path = "../mold-core" }
+glam.workspace = true
+anyhow.workspace = true
+wgpu = "30"
+bytemuck = { version = "1", features = ["derive"] }
+pollster = "1"
+image = { version = "0.25", default-features = false, features = ["png"] }

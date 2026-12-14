@@ -1,6 +1,12 @@
 [workspace]
 resolver = "2"
-members = ["crates/mold-core", "crates/mold-app"]
+members = [
+    "crates/mold-core",
+    "crates/mold-manifold",
+    "crates/mold-render",
+    "crates/mold-cli",
+    "crates/mold-app",
+]
 
 [workspace.package]
 version = "0.1.0"
@@ -12,3 +18,6 @@ glam = "0.34"
 thiserror = "2"
 stl_io = "0.11"
 anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+toml = "0.9"
+serde_json = "1"
