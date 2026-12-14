@@ -53,6 +53,8 @@ pub struct JobRequest {
     pub print_mat: String,
     /// Build this mold type too (else only check and rank).
     pub kind: Option<String>,
+    /// Hand-set mold settings; `None` = from the material and printer.
+    pub tune: Option<MoldSettings>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -102,6 +104,8 @@ pub struct WireMold {
     pub advice: Vec<WireFinding>,
     pub cast_g: f32,
     pub silicone_g: f32,
+    /// The settings this mold was built with.
+    pub settings: MoldSettings,
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
@@ -228,7 +232,10 @@ impl Runner {
             out.mold_error = Some("This model can't be molded as it is (see the check above)".into());
             return Ok(());
         }
-        let s = MoldSettings::from_presets(kind, mat, pr, an.size);
+        let s = match &req.tune {
+            Some(t) => MoldSettings { kind, ..t.clone() },
+            None => MoldSettings::from_presets(kind, mat, pr, an.size),
+        };
         match generate(be, &an.mesh, an.best_axis.dir, &s) {
             Ok(r) => {
                 // parts stay in the mold frame (pull = up), ready to print
@@ -256,6 +263,7 @@ impl Runner {
                     advice: wire_findings(&advise(&an, kind, mat, pr, pm)),
                     cast_g,
                     silicone_g,
+                    settings: s.clone(),
                 });
             }
             Err(e) => out.mold_error = Some(e.to_string()),

@@ -7,7 +7,7 @@ use std::collections::VecDeque;
 use eframe::egui::{self, Color32, RichText};
 use glam::{Mat4, Quat, Vec3};
 use mold_core::advice::PrintMat;
-use mold_core::mold::MoldKind;
+use mold_core::mold::{MoldKind, MoldSettings};
 use mold_core::presets::Presets;
 use mold_core::{io, samples, Mesh};
 use mold_render::{views, Scene};
@@ -53,6 +53,7 @@ pub enum Step {
     Cast(bool),
     Turn(f32, f32),
     Wait(u32),
+    Tune(String, String),
     Shot(String),
     Quit,
 }
@@ -80,6 +81,10 @@ pub fn parse_script(s: &str) -> Result<VecDeque<Step>, String> {
                 Step::Turn(v.first().copied().unwrap_or(0.0), v.get(1).copied().unwrap_or(0.0))
             }
             "wait" => Step::Wait(num(&arg)? as u32),
+            "tune" => {
+                let mut p = arg.splitn(2, ' ');
+                Step::Tune(p.next().unwrap_or_default().to_string(), p.next().unwrap_or_default().to_string())
+            }
             "shot" => Step::Shot(arg),
             "quit" => Step::Quit,
             _ => return Err(format!("unknown step {word:?}")),
@@ -111,6 +116,9 @@ pub struct MoldApp {
     printer: String,
     print_mat: PrintMat,
     want_kind: Option<MoldKind>,
+    /// Hand-set mold settings (the Adjust panel); None = automatic.
+    tune: Option<MoldSettings>,
+    open_adjust: bool,
 
     view: View,
     explode: f32,
@@ -152,6 +160,8 @@ impl MoldApp {
             printer: "bambu_x1".into(),
             print_mat: PrintMat::Pla,
             want_kind: None,
+            tune: None,
+            open_adjust: false,
             view: View::Check,
             explode: 0.6,
             section: None,
@@ -193,6 +203,7 @@ impl MoldApp {
         self.mold = None;
         self.mold_error = None;
         self.want_kind = None;
+        self.tune = None;
         self.view = View::Check;
         self.section = None;
         if let Some(v) = &mut self.viewer {
@@ -214,6 +225,7 @@ impl MoldApp {
             printer: self.printer.clone(),
             print_mat: self.print_mat.id().into(),
             kind: kind.map(|k| k.id().to_string()),
+            tune: self.tune.clone(),
         };
         self.next_id += 1;
         self.status = match kind {
@@ -229,6 +241,8 @@ impl MoldApp {
 
     /// Settings changed: re-check, and rebuild the mold on screen.
     fn settings_changed(&mut self) {
+        // new material or printer: go back to its own sizes
+        self.tune = None;
         let k = self.mold.as_ref().and_then(|(m, _)| MoldKind::from_id(&m.kind)).or(self.want_kind);
         self.request(k);
     }
@@ -414,6 +428,32 @@ impl MoldApp {
                 if let Some(k) = MoldKind::from_id(&k) {
                     self.want_kind = Some(k);
                     self.request(Some(k));
+                }
+            }
+            Step::Tune(name, val) => {
+                let base = self.mold.as_ref().map(|(m, _)| m.settings.clone());
+                if let Some(t) = self.tune.clone().or(base) {
+                    let mut t = t;
+                    let f = val.parse::<f32>().unwrap_or(0.0);
+                    match name.as_str() {
+                        "wall" => t.wall = f,
+                        "shell" => t.shell = f,
+                        "silicone" => t.silicone = f,
+                        "gap" => t.clearance = f,
+                        "key" => t.key_radius = f,
+                        "pour" => t.sprue_radius = f,
+                        "funnel" => t.funnel_radius = f,
+                        "vents" => t.max_vents = f as usize,
+                        "ventsize" => t.vent_radius = f,
+                        "shrink" => t.shrink_pct = f,
+                        "flange" => t.flange = f,
+                        "pull" => {
+                            t.pull = PULLS.iter().find(|p| p.0.to_lowercase().contains(&val.to_lowercase())).and_then(|p| p.1)
+                        }
+                        _ => {}
+                    }
+                    self.tune = Some(t);
+                    self.open_adjust = true;
                 }
             }
             Step::View(v) => {
@@ -687,6 +727,84 @@ impl MoldApp {
                 }
             }
         }
+        self.adjust_ui(ui);
+    }
+
+    /// The Adjust panel: every size the mold was built with, editable.
+    fn adjust_ui(&mut self, ui: &mut egui::Ui) {
+        let Some((m, _)) = &self.mold else { return };
+        let Some(kind) = MoldKind::from_id(&m.kind) else { return };
+        let used = m.settings.clone();
+        ui.separator();
+        let mut rebuild = false;
+        let mut reset = false;
+        egui::CollapsingHeader::new(RichText::new("Adjust this mold").strong())
+            .id_salt("adjust")
+            .default_open(self.tune.is_some())
+            .open(std::mem::take(&mut self.open_adjust).then_some(true))
+            .show(ui, |ui| {
+                let t = self.tune.get_or_insert_with(|| used.clone());
+                let block_like = matches!(kind, MoldKind::Block | MoldKind::Contoured | MoldKind::MultiPart | MoldKind::OpenFace);
+                let shelled = matches!(kind, MoldKind::Shell | MoldKind::Mother);
+                let silicone = matches!(kind, MoldKind::PourBox | MoldKind::Mother);
+                let mut changed = false;
+                let mut row = |ui: &mut egui::Ui, label: &str, v: &mut f32, range: std::ops::RangeInclusive<f32>, suffix: &str| {
+                    ui.horizontal(|ui| {
+                        changed |= ui
+                            .add(egui::Slider::new(v, range).suffix(suffix).max_decimals(1))
+                            .changed();
+                        ui.label(label);
+                    });
+                };
+                if block_like || kind == MoldKind::PourBox {
+                    row(ui, "Wall", &mut t.wall, 3.0..=40.0, " mm");
+                }
+                if shelled {
+                    row(ui, "Shell", &mut t.shell, 1.2..=10.0, " mm");
+                    row(ui, "Flange", &mut t.flange, 5.0..=30.0, " mm");
+                    row(ui, "Bolt hole", &mut t.bolt_d, 2.0..=8.0, " mm");
+                }
+                if silicone {
+                    row(ui, "Silicone", &mut t.silicone, 2.0..=20.0, " mm");
+                }
+                if kind != MoldKind::OpenFace {
+                    row(ui, "Key size", &mut t.key_radius, 1.0..=8.0, " mm");
+                    row(ui, "Fit gap", &mut t.clearance, 0.0..=1.0, " mm");
+                }
+                row(ui, "Pour hole", &mut t.sprue_radius, 0.0..=10.0, " mm");
+                row(ui, "Funnel", &mut t.funnel_radius, 2.0..=25.0, " mm");
+                let mut nv = t.max_vents as f32;
+                row(ui, "Most vents", &mut nv, 0.0..=8.0, "");
+                t.max_vents = nv.round() as usize;
+                row(ui, "Vent size", &mut t.vent_radius, 0.3..=3.0, " mm");
+                row(ui, "Shrink", &mut t.shrink_pct, 0.0..=5.0, " %");
+                ui.horizontal(|ui| {
+                    let cur = pull_label(t.pull);
+                    egui::ComboBox::from_id_salt("pull")
+                        .selected_text(cur)
+                        .show_ui(ui, |ui| {
+                            for p in PULLS {
+                                if ui.selectable_label(cur == p.0, p.0).clicked() && cur != p.0 {
+                                    t.pull = p.1;
+                                    changed = true;
+                                }
+                            }
+                        });
+                    ui.label("Pull direction");
+                });
+                let _ = changed;
+                ui.horizontal(|ui| {
+                    rebuild = ui.button("Rebuild").clicked();
+                    reset = ui.button("Back to automatic").clicked();
+                });
+                ui.weak("Sizes start from the material and printer. Rebuild to apply.");
+            });
+        if reset {
+            self.tune = None;
+            self.request(Some(kind));
+        } else if rebuild {
+            self.request(Some(kind));
+        }
     }
 
     fn toolbar(&mut self, ui: &mut egui::Ui) {
@@ -882,4 +1000,26 @@ impl eframe::App for MoldApp {
         self.update_look();
         egui::CentralPanel::default().frame(egui::Frame::NONE).show(ui, |ui| self.viewport(ui, &rs));
     }
+}
+
+const PULLS: [(&str, Option<Vec3>); 7] = [
+    ("Automatic (best)", None),
+    ("Up (+Z)", Some(Vec3::Z)),
+    ("Down (-Z)", Some(Vec3::NEG_Z)),
+    ("Right (+X)", Some(Vec3::X)),
+    ("Left (-X)", Some(Vec3::NEG_X)),
+    ("Back (+Y)", Some(Vec3::Y)),
+    ("Front (-Y)", Some(Vec3::NEG_Y)),
+];
+
+fn pull_label(p: Option<Vec3>) -> &'static str {
+    PULLS
+        .iter()
+        .find(|(_, v)| match (v, p) {
+            (None, None) => true,
+            (Some(a), Some(b)) => a.distance(b) < 1e-3,
+            _ => false,
+        })
+        .map(|x| x.0)
+        .unwrap_or("Custom")
 }
