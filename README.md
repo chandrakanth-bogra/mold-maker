@@ -13,11 +13,21 @@ every part as an STL. Runs as a desktop app and in the browser on WebGPU.
 - Phases 0 to 5 of the plan are done: manifold geometry engine, moldability
   check, seven mold types, material and printer advice, desktop app, browser
   build.
+- Every mold size can be changed by hand in "Adjust this mold" (wall, shell,
+  silicone, keys, fit gap, pour hole, funnel, vents, shrink, flange, pull
+  direction), then rebuilt. "Back to automatic" returns to the presets.
+- Vents go only where air is really trapped; a model whose high points all
+  join the pour hole gets none, and the notes say so.
+- The contoured parting follows the model's outline (smooth on the cup).
+- Glove + mother mold: about 2 s for the pawn in the browser build (was
+  11.8 s), 2.4 s natively.
+- Tested on real public-domain models as well as the generated ones: the
+  Stanford bunny and the Utah teapot (`samples/`), all seven mold types.
 - The browser build compiles and its geometry path passes a node test
   (`tools/web-smoke.mjs`); it has not yet been opened in a real browser.
-- Known rough edges: the two-part block has no vents yet; the contoured
-  parting line on the cup is uneven; the glove + mother mold takes about 11 s
-  for the pawn in the browser (5 s natively, both off the UI thread).
+
+![Cup, contoured parting](docs/app-screenshots/12-cup-contoured.jpg)
+![Stanford bunny, glove + mother mold](docs/app-screenshots/14-bunny-mother.jpg)
 
 ## What it does
 
@@ -54,7 +64,10 @@ mold-maker --size 1440x900 --script "sample pawn; material epoxy; build block; w
 
 Steps: `sample ID`, `open FILE`, `material ID`, `printer ID`, `print PLA|PETG|ABS|PC|resin|hightemp_resin`,
 `build KIND`, `view check|mold`, `explode N`, `section N|off`, `cast on|off`,
-`turn YAW PITCH`, `wait FRAMES`, `shot FILE`, `quit`.
+`turn YAW PITCH`, `wait FRAMES`, `tune NAME VALUE`, `shot FILE`, `quit`.
+`tune` sets one size before the next `build` (names: `wall shell silicone gap
+key pour funnel vents ventsize shrink flange pull`; `pull` takes `auto +z -z
++x -x +y -y`).
 
 Browser (WebGPU, Chrome or Edge):
 
@@ -98,8 +111,17 @@ presets/           printers and 25 casting materials (TOML)
 docs/              gallery, advice tables, app screenshots
 ```
 
-## Not done yet
+## Known rough edges
 
-- Vents on the block molds.
-- Open the browser build in a real browser and tune it.
-- Push to the private GitHub repo `mold-maker` once it exists.
+- The browser build has not been opened in a real browser yet.
+- Messy meshes (like the Utah teapot: holes, loose pieces, faces cutting
+  through each other) are repaired and warned about, but the cavity can show
+  thin slivers where the pieces overlap. Join the pieces first for a clean
+  mold.
+- The contoured parting can leave a small lip near sharp turns of the
+  outline on organic shapes (seen on the bunny).
+
+## License
+
+MIT, see `LICENSE`. The manifold geometry kernel (native crate and the
+manifold-3d wasm in `web/vendor/`) is Apache-2.0.

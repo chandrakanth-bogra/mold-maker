@@ -4,6 +4,7 @@ description = "GeometryBackend for mold-core built on the manifold kernel (manif
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
+license.workspace = true
 
 [dependencies]
 mold-core = { path = "../mold-core" }
