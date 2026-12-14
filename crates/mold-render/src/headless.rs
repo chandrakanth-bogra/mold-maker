@@ -3,7 +3,7 @@
 use anyhow::{anyhow, Result};
 use image::RgbaImage;
 
-use crate::{GpuScene, OrbitCamera, Scene, SceneRenderer, Targets};
+use crate::{GpuScene, Look, OrbitCamera, Scene, SceneRenderer, Targets};
 
 const FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba8UnormSrgb;
 
@@ -47,6 +47,7 @@ impl Headless {
             cam,
             size[0] as f32 / size[1] as f32,
             bg,
+            Look::default(),
         );
         let row = (size[0] * 4).div_ceil(256) * 256;
         let buf = self.device.create_buffer(&wgpu::BufferDescriptor {

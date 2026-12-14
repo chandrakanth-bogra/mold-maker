@@ -11,5 +11,9 @@ glam.workspace = true
 anyhow.workspace = true
 wgpu = "30"
 bytemuck = { version = "1", features = ["derive"] }
-pollster = "1"
-image = { version = "0.25", default-features = false, features = ["png"] }
+pollster = { version = "1", optional = true }
+image = { version = "0.25", default-features = false, features = ["png"], optional = true }
+
+[features]
+default = ["headless"]
+headless = ["dep:pollster", "dep:image"]

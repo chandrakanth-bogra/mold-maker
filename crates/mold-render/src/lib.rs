@@ -2,6 +2,7 @@
 //! tool. Draws coloured meshes with two-sided lighting (cut faces and cavity
 //! walls stay readable), 4x MSAA and a depth buffer.
 
+#[cfg(feature = "headless")]
 pub mod headless;
 pub mod views;
 
@@ -19,6 +20,10 @@ struct Uniforms {
     view_proj: mat4x4<f32>,
     eye: vec4<f32>,
     light_dir: vec4<f32>,
+    // x: explode amount (0..1); y: 1 = clip on
+    params: vec4<f32>,
+    // section plane: keep points where dot(n, p) <= w
+    clip: vec4<f32>,
 };
 @group(0) @binding(0) var<uniform> u: Uniforms;
 
@@ -26,6 +31,7 @@ struct VsIn {
     @location(0) pos: vec3<f32>,
     @location(1) normal: vec3<f32>,
     @location(2) color: vec3<f32>,
+    @location(3) offset: vec3<f32>,
 };
 struct VsOut {
     @builtin(position) clip: vec4<f32>,
@@ -37,15 +43,20 @@ struct VsOut {
 @vertex
 fn vs_main(v: VsIn) -> VsOut {
     var o: VsOut;
-    o.clip = u.view_proj * vec4<f32>(v.pos, 1.0);
+    let p = v.pos + v.offset * u.params.x;
+    o.clip = u.view_proj * vec4<f32>(p, 1.0);
     o.normal = v.normal;
     o.color = v.color;
+    // the section plane cuts in the parts' own (unexploded) frame
     o.world = v.pos;
     return o;
 }
 
 @fragment
 fn fs_main(i: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
+    if (u.params.y > 0.5 && dot(u.clip.xyz, i.world) > u.clip.w) {
+        discard;
+    }
     var n = normalize(i.normal);
     let v = normalize(u.eye.xyz - i.world);
     var tint = 1.0;
@@ -71,6 +82,8 @@ pub struct Vertex {
     pub pos: [f32; 3],
     pub normal: [f32; 3],
     pub color: [f32; 3],
+    /// added to `pos` times the explode amount
+    pub offset: [f32; 3],
 }
 
 #[repr(C)]
@@ -79,6 +92,17 @@ struct Uniforms {
     view_proj: [[f32; 4]; 4],
     eye: [f32; 4],
     light_dir: [f32; 4],
+    params: [f32; 4],
+    clip: [f32; 4],
+}
+
+/// Per-frame look: explode amount and an optional section plane.
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Look {
+    /// 0 = assembled, 1 = fully apart (moves each part by its offset)
+    pub explode: f32,
+    /// (normal, offset): hide everything where dot(normal, p) > offset
+    pub clip: Option<(Vec3, f32)>,
 }
 
 /// A list of flat-shaded, per-vertex coloured triangles.
@@ -101,6 +125,12 @@ impl Scene {
 
     /// Add a mesh with a colour per triangle.
     pub fn add_with(&mut self, mesh: &Mesh, xf: Mat4, color: impl Fn(usize) -> [f32; 3]) {
+        self.add_part(mesh, xf, Vec3::ZERO, color);
+    }
+
+    /// Add a mesh that moves by `offset` when the view is exploded.
+    pub fn add_part(&mut self, mesh: &Mesh, xf: Mat4, offset: Vec3, color: impl Fn(usize) -> [f32; 3]) {
+        let off = offset.to_array();
         self.verts.reserve(mesh.triangles.len() * 3);
         for (ti, t) in mesh.triangles.iter().enumerate() {
             let [a, b, c] = t.map(|i| xf.transform_point3(mesh.positions[i as usize]));
@@ -109,7 +139,9 @@ impl Scene {
             for p in [a, b, c] {
                 self.min = self.min.min(p);
                 self.max = self.max.max(p);
-                self.verts.push(Vertex { pos: p.to_array(), normal: n, color: col });
+                self.verts.push(Vertex { pos: p.to_array(), normal: n, color: col, offset: off });
+                self.min = self.min.min(p + offset);
+                self.max = self.max.max(p + offset);
             }
         }
     }
@@ -180,9 +212,18 @@ impl OrbitCamera {
         if scene.is_empty() {
             return;
         }
-        self.target = scene.center();
+        self.frame_bounds(scene.min, scene.max, aspect);
+    }
+
+    /// Fit a box in view, keeping yaw and pitch.
+    pub fn frame_bounds(&mut self, min: Vec3, max: Vec3, aspect: f32) {
+        if min.x > max.x {
+            return;
+        }
+        self.target = (min + max) * 0.5;
+        let radius = ((max - min).length() * 0.5).max(0.5);
         let half = (self.fov_deg.to_radians() * 0.5).tan() * aspect.min(1.0);
-        self.distance = scene.radius() / half.max(0.05) * 1.05;
+        self.distance = radius / half.max(0.05) * 1.05;
     }
 }
 
@@ -256,7 +297,7 @@ impl SceneRenderer {
                 buffers: &[Some(wgpu::VertexBufferLayout {
                     array_stride: std::mem::size_of::<Vertex>() as u64,
                     step_mode: wgpu::VertexStepMode::Vertex,
-                    attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x3],
+                    attributes: &wgpu::vertex_attr_array![0 => Float32x3, 1 => Float32x3, 2 => Float32x3, 3 => Float32x3],
                 })],
             },
             primitive: wgpu::PrimitiveState {
@@ -297,6 +338,7 @@ impl SceneRenderer {
         cam: &OrbitCamera,
         aspect: f32,
         clear: [f64; 3],
+        look: Look,
     ) {
         let eye = cam.eye();
         let light = (eye - cam.target).normalize_or_zero() + Vec3::new(0.3, -0.2, 0.9);
@@ -304,6 +346,8 @@ impl SceneRenderer {
             view_proj: cam.view_proj(aspect).to_cols_array_2d(),
             eye: eye.extend(1.0).to_array(),
             light_dir: light.normalize_or_zero().extend(0.0).to_array(),
+            params: [look.explode, if look.clip.is_some() { 1.0 } else { 0.0 }, 0.0, 0.0],
+            clip: look.clip.map(|(n, w)| n.extend(w).to_array()).unwrap_or([0.0; 4]),
         };
         queue.write_buffer(&self.ubuf, 0, bytemuck::bytes_of(&u));
         let mut pass = enc.begin_render_pass(&wgpu::RenderPassDescriptor {
