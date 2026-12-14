@@ -198,7 +198,26 @@ pub fn vents_along(m: &Mesh, site: &PourSite, n: usize, r: f32, wall: f32, min_g
     let rot = Mat4::from_quat(q);
     let mr = m.transformed(rot);
     let bvh = Bvh::new(&mr);
-    let pts = vent_points(&mr, &bvh, n, &[q * site.point], min_gap);
+    // A high point as high as the pour hole, joined to it by a level ceiling,
+    // lets its air out through the pour hole and needs no vent.
+    let sp = q * site.point;
+    let top = sp.z - 0.5;
+    let joined = |p: Vec3| {
+        let (a, b) = (p.truncate(), sp.truncate());
+        let steps = ((a - b).length() / 0.5).ceil().max(1.0) as usize;
+        // rounded edges near either end may dip outside: allow 10%
+        [0.5f32, 1.5, 3.0].iter().any(|d| {
+            let inside = (0..=steps)
+                .filter(|i| bvh.inside(a.lerp(b, *i as f32 / steps as f32).extend(sp.z - d)))
+                .count();
+            inside as f32 >= 0.9 * (steps + 1) as f32
+        })
+    };
+    let pts: Vec<Vec3> = vent_points(&mr, &bvh, n * 3, &[sp], min_gap)
+        .into_iter()
+        .filter(|p| p.z < top || !joined(*p))
+        .take(n)
+        .collect();
     let back = q.inverse();
     let pts: Vec<Vec3> = pts.into_iter().map(|p| back * p).collect();
     let cyl = pts

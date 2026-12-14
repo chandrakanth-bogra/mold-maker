@@ -25,9 +25,18 @@ fn pour_and_vents(m: &Mesh, bvh: &Bvh, outer: &Aabb, s: &MoldSettings) -> (Vec<M
     let site = f::pour_site(m, bvh, true);
     let wall = f::extent(outer, site.dir);
     let mut cutters = f::sprue_at(&site, wall, s.sprue_radius, s.funnel_radius);
-    let (vents, v) = f::vents_along(m, &site, s.max_vents, s.vent_radius, wall, s.funnel_radius * 2.0);
+    let (vents, v) = f::vents_along(m, &site, s.max_vents, s.vent_radius, wall, s.sprue_radius + s.vent_radius + 4.0);
     cutters.extend(v);
     (cutters, vents, site)
+}
+
+fn vent_text(n: usize, s: &MoldSettings) -> String {
+    match n {
+        0 if s.max_vents == 0 => "no vents (turned off)".into(),
+        0 => "no vents needed: air leaves through the pour hole".into(),
+        1 => "1 vent at a trapped-air high point".into(),
+        n => format!("{n} vents at trapped-air high points"),
+    }
 }
 
 fn pour_note(site: &f::PourSite) -> String {
@@ -72,7 +81,7 @@ pub fn block(be: &dyn GeometryBackend, model: &Mesh, pull: Vec3, s: &MoldSetting
         (upper, lower, spots, vec![format!("Flat parting {:.1} mm above the model's base", zp - mb.min.z)])
     };
     let (upper, lower) = f::apply_keys(be, &upper, &lower, &spots, r, s.clearance)?;
-    notes.push(format!("{} registration keys, {} vents", spots.len(), vents.len()));
+    notes.push(format!("{} registration keys, {}", spots.len(), vent_text(vents.len(), s)));
     notes.push(pour_note(&site));
     let mut warnings = Vec::new();
     if !contoured {
@@ -151,12 +160,12 @@ pub fn multipart(be: &dyn GeometryBackend, model: &Mesh, pull: Vec3, s: &MoldSet
         cavity_volume_mm3: m.signed_volume(),
         silicone_volume_mm3: 0.0,
         notes: vec![format!(
-            "Split at {:.1} mm and across the {} axis; {} + {} keys, {} vents",
+            "Split at {:.1} mm and across the {} axis; {} + {} keys, {}",
             zp - mb.min.z,
             if along_x { "X" } else { "Y" },
             zkeys.len(),
             tk.len() + bk.len(),
-            vents.len()
+            vent_text(vents.len(), s)
         ), pour_note(&site)],
         warnings: vec![],
     })
@@ -198,7 +207,7 @@ pub fn shell(be: &dyn GeometryBackend, model: &Mesh, pull: Vec3, s: &MoldSetting
     }
     let body = be.union_all(&solids)?;
     let mut cutters = f::sprue_at(&site, wall, s.sprue_radius, s.funnel_radius);
-    let (vents, v) = f::vents_along(&m, &site, s.max_vents, s.vent_radius, wall, s.funnel_radius * 2.0);
+    let (vents, v) = f::vents_along(&m, &site, s.max_vents, s.vent_radius, wall, s.sprue_radius + s.vent_radius + 4.0);
     cutters.extend(v);
     cutters.push(m.clone());
     cutters.extend(f::bolt_holes(&bolts, fb.min.z, fb.max.z, s.bolt_d));
@@ -224,7 +233,7 @@ pub fn shell(be: &dyn GeometryBackend, model: &Mesh, pull: Vec3, s: &MoldSetting
         cavity_volume_mm3: m.signed_volume(),
         silicone_volume_mm3: 0.0,
         notes: vec![
-            format!("{t:.1} mm shell, 4 bolt holes for M3 ({:.1} mm), {} vents", s.bolt_d, vents.len()),
+            format!("{t:.1} mm shell, 4 bolt holes for M3 ({:.1} mm), {}", s.bolt_d, vent_text(vents.len(), s)),
             pour_note(&site),
             "Stand it in a box of rice or sand while pouring".into(),
         ],
