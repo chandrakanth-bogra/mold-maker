@@ -221,6 +221,42 @@ impl<'a> Bvh<'a> {
         if self.tris.is_empty() {
             return max_d;
         }
+        // fixed stack: this runs millions of times per offset, so no heap
+        let mut stack = [0usize; 96];
+        let mut sp = 1;
+        while sp > 0 {
+            sp -= 1;
+            let ni = stack[sp];
+            let n = &self.nodes[ni];
+            if Self::box_dist2(n, p) >= best {
+                continue;
+            }
+            if n.count > 0 {
+                for &t in &self.order[n.start as usize..(n.start + n.count) as usize] {
+                    let q = Self::closest_on_tri(p, &self.tris[t as usize]);
+                    best = best.min((q - p).length_squared());
+                }
+            } else {
+                let l = n.start as usize;
+                let (dl, dr) = (Self::box_dist2(&self.nodes[l], p), Self::box_dist2(&self.nodes[l + 1], p));
+                if sp + 2 > stack.len() {
+                    // deeper than any tree we build; fall back to the plain walk
+                    return self.distance_slow(p, max_d);
+                }
+                let (a, b) = if dl < dr { (l + 1, l) } else { (l, l + 1) };
+                stack[sp] = a;
+                stack[sp + 1] = b;
+                sp += 2;
+            }
+        }
+        best.sqrt()
+    }
+
+    fn distance_slow(&self, p: Vec3, max_d: f32) -> f32 {
+        let mut best = max_d * max_d;
+        if self.tris.is_empty() {
+            return max_d;
+        }
         let mut stack = vec![0usize];
         while let Some(ni) = stack.pop() {
             let n = &self.nodes[ni];

@@ -13,7 +13,7 @@ function req(id,key,sample,material,printer,pm,kind){
   return new Uint8Array([...varint(id),...varint(key),
     ...(sample?[1,...varint(1),...str(sample)]:[0]),
     ...str(material),...str(printer),...str(pm),
-    ...(kind?[1,...str(kind)]:[0])]);
+    ...(kind?[1,...str(kind)]:[0]), 0]); // last: no hand-set sizes
 }
 function head(out){ // decode id, key, error option, model_name
   let i=0;const rv=()=>{let r=0n,s=0n,b;do{b=out[i++];r|=BigInt(b&0x7f)<<s;s+=7n}while(b&0x80);return r};

@@ -88,7 +88,10 @@ impl GeometryBackend for ManifoldBackend {
             0.0,
             (edge * 0.05) as f64,
         );
-        Ok(from_manifold(&check(m, "level set")?))
+        // marching cubes leaves many tiny triangles; merge them within a
+        // tenth of a cell so the booleans after this stay quick
+        let m = check(m, "level set")?.simplify((edge * 0.1) as f64);
+        Ok(from_manifold(&m))
     }
 
     fn components(&self, m: &Mesh) -> Result<Vec<Mesh>> {

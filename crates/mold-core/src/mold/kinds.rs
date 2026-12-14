@@ -431,8 +431,9 @@ pub fn mother(be: &dyn GeometryBackend, model: &Mesh, pull: Vec3, s: &MoldSettin
     let zp = f::best_parting_z(&m);
     let sil = s.silicone.max(3.0);
     let t = s.shell.max(2.4) + 0.6;
-    let inner = f::offset(be, &m, &bvh, sil)?;
-    let outer = f::offset(be, &m, &bvh, sil + t)?;
+    let mut skins = f::offsets(be, &m, &bvh, &[sil, sil + t])?;
+    let outer = skins.pop().unwrap();
+    let inner = skins.pop().unwrap();
     let ob = outer.aabb().unwrap();
     let thick = (t * 0.8).max(2.0);
     let (plate, bolts, fb) = flange(&ob, zp, s.flange, thick);

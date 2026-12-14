@@ -355,12 +355,74 @@ pub fn pry_slots(block: &Aabb, z: f32) -> Vec<Mesh> {
 
 /// The model grown outward by `d`, as a closed solid (true distance offset).
 pub fn offset(be: &dyn GeometryBackend, m: &Mesh, bvh: &Bvh, d: f32) -> Result<Mesh> {
+    Ok(offsets(be, m, bvh, &[d])?.remove(0))
+}
+
+/// The model grown outward by each distance in `ds`. The distance to the
+/// model is sampled once on a grid and shared, because that sampling is most
+/// of the cost (a glove mold needs two offsets).
+pub fn offsets(be: &dyn GeometryBackend, m: &Mesh, bvh: &Bvh, ds: &[f32]) -> Result<Vec<Mesh>> {
     let b = m.aabb().unwrap();
-    let edge = (b.diagonal() / 110.0).clamp(0.5, 3.0).min(d * 0.6);
-    let bounds = b.expanded(d + edge * 2.0);
-    let f = |p: Vec3| d - bvh.distance(p, d + edge * 3.0);
-    let skin = be.level_set(&f, bounds, edge)?;
-    be.union(&skin, m)
+    let dmin = ds.iter().cloned().fold(f32::MAX, f32::min);
+    let dmax = ds.iter().cloned().fold(0.0, f32::max);
+    let edge = (b.diagonal() / 80.0).clamp(0.8, 3.0).min(dmin * 0.5);
+    let cap = dmax + edge * 3.0;
+    let grid = DistGrid::sample(bvh, b.expanded(dmax + edge * 3.0), edge * 0.75, cap);
+    let mut out = Vec::with_capacity(ds.len());
+    for &d in ds {
+        let bounds = b.expanded(d + edge * 2.0);
+        let f = |p: Vec3| d - grid.at(p);
+        let skin = be.level_set(&f, bounds, edge)?;
+        // points deep inside the model read as far away (the distance is
+        // capped and unsigned), so add the model back in
+        out.push(be.union(&skin, m)?);
+    }
+    Ok(out)
+}
+
+/// Unsigned distance to a mesh, sampled on a regular grid, read back with
+/// trilinear interpolation.
+struct DistGrid {
+    o: Vec3,
+    h: f32,
+    n: [usize; 3],
+    v: Vec<f32>,
+}
+
+impl DistGrid {
+    fn sample(bvh: &Bvh, b: Aabb, h: f32, cap: f32) -> Self {
+        let size = b.size();
+        let n = [0, 1, 2].map(|i| (size[i] / h).ceil() as usize + 2);
+        let o = b.min;
+        let mut v = Vec::with_capacity(n[0] * n[1] * n[2]);
+        for k in 0..n[2] {
+            for j in 0..n[1] {
+                for i in 0..n[0] {
+                    v.push(bvh.distance(o + Vec3::new(i as f32, j as f32, k as f32) * h, cap));
+                }
+            }
+        }
+        DistGrid { o, h, n, v }
+    }
+
+    fn at(&self, p: Vec3) -> f32 {
+        let q = (p - self.o) / self.h;
+        let mut i = [0usize; 3];
+        let mut t = [0f32; 3];
+        for a in 0..3 {
+            let x = q[a].clamp(0.0, (self.n[a] - 1) as f32 - 1e-3);
+            i[a] = x.floor() as usize;
+            t[a] = x - i[a] as f32;
+        }
+        let g = |x: usize, y: usize, z: usize| self.v[(z * self.n[1] + y) * self.n[0] + x];
+        let (x, y, z) = (i[0], i[1], i[2]);
+        let l = |a: f32, b: f32, t: f32| a + (b - a) * t;
+        let c00 = l(g(x, y, z), g(x + 1, y, z), t[0]);
+        let c10 = l(g(x, y + 1, z), g(x + 1, y + 1, z), t[0]);
+        let c01 = l(g(x, y, z + 1), g(x + 1, y, z + 1), t[0]);
+        let c11 = l(g(x, y + 1, z + 1), g(x + 1, y + 1, z + 1), t[0]);
+        l(l(c00, c10, t[1]), l(c01, c11, t[1]), t[2])
+    }
 }
 
 /// Bolt holes through a flange: vertical cylinders at the given xy spots.

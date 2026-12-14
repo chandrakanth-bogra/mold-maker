@@ -101,7 +101,10 @@ export function mf_level_set(grid, nx, ny, nz, ox, oy, oz, h, edge) {
       min: [ox + h, oy + h, oz + h],
       max: [ox + (nx - 2) * h, oy + (ny - 2) * h, oz + (nz - 2) * h],
     };
-    return put(M().Manifold.levelSet(sdf, bounds, edge, 0, edge * 0.05));
+    const ls = M().Manifold.levelSet(sdf, bounds, edge, 0, edge * 0.05);
+    const out = ls.simplify(edge * 0.1); // merge tiny triangles, booleans after stay quick
+    ls.delete();
+    return put(out);
   });
 }
 
