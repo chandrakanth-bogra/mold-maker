@@ -10,6 +10,7 @@
 //! All solid-geometry operations go through the `GeometryBackend` trait
 //! (manifold today, in the `mold-manifold` crate).
 
+pub mod advice;
 pub mod analysis;
 pub mod backend;
 pub mod bvh;

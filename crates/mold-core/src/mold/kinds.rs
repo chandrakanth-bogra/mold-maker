@@ -269,6 +269,25 @@ fn flat_side_up(m: &Mesh) -> (Vec3, f32) {
     (best.0, best.1 / m.area().max(1e-9))
 }
 
+/// How well a model suits an open-face mold: (flat top share of the surface,
+/// share of the surface that overhangs and would lock the cast).
+pub fn open_face_fit(model: &Mesh) -> (f32, f32) {
+    let (up, flat) = flat_side_up(model);
+    let Ok((_, m)) = mold_frame(model, up, 0.0) else { return (0.0, 1.0) };
+    let Some(mb) = m.aabb() else { return (0.0, 1.0) };
+    let (mut trapped, mut total) = (0.0, 0.0);
+    for t in 0..m.triangles.len() {
+        let n = m.face_normal(t);
+        let a = m.face_area(t);
+        total += a;
+        let [p0, p1, p2] = m.tri(t);
+        if n.z > 0.05 && (p0.z + p1.z + p2.z) / 3.0 < mb.max.z - 0.05 {
+            trapped += a;
+        }
+    }
+    (flat, trapped / total.max(1e-9))
+}
+
 /// One-piece open-top mold: the model's flattest side becomes the open top.
 pub fn open_face(be: &dyn GeometryBackend, model: &Mesh, s: &MoldSettings) -> Result<MoldResult> {
     // Material comes out upward, so the flat face must point up: pull = flat normal.

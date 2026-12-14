@@ -4,9 +4,10 @@
 //! mold check MODEL.stl                  moldability report (JSON)
 //! mold make MODEL.stl [opts] --out DIR  build one mold, write part STLs + report
 //! mold gallery DIR [opts]               every sample x every mold type, with PNGs
+//! mold advise MODEL.stl [opts]          best mold types for a material (or --all)
 //!
-//! Options: --kind K  --kinds a,b  --material M  --printer P  --samples a,b
-//!          --size WxH  --threads N  --no-png
+//! Options: --kind K  --kinds a,b  --material M  --printer P  --print PLA|PETG|ABS|PC|resin|hightemp_resin
+//!          --samples a,b  --size WxH  --threads N  --no-png  --all  --md FILE
 
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
@@ -16,7 +17,8 @@ use std::time::Instant;
 
 use anyhow::{anyhow, bail, Context, Result};
 use glam::{Mat4, Vec3};
-use mold_core::analysis::{analyze, Analysis, CheckSettings, Verdict};
+use mold_core::advice::{advise, rank_kinds, PrintMat};
+use mold_core::analysis::{analyze, Analysis, CheckSettings, Finding, Severity, Verdict};
 use mold_core::mold::{generate, MoldKind, MoldResult, MoldSettings, PartRole};
 use mold_core::presets::{Material, Presets, Printer};
 use mold_core::repair::topology;
@@ -76,10 +78,18 @@ fn main() -> Result<()> {
         }
         "make" => make(&a, &presets),
         "gallery" => gallery(&a, &presets),
+        "advise" => advise_cmd(&a, &presets),
         _ => {
-            eprintln!("{}", include_str!("main.rs").lines().take(9).map(|l| l.trim_start_matches("//! ")).collect::<Vec<_>>().join("\n"));
+            eprintln!("{}", include_str!("main.rs").lines().take(10).map(|l| l.trim_start_matches("//! ")).collect::<Vec<_>>().join("\n"));
             bail!("unknown command {:?}", a.cmd)
         }
+    }
+}
+
+fn print_mat(a: &Args, pr: &Printer) -> Result<PrintMat> {
+    match a.opts.get("print") {
+        Some(s) => PrintMat::from_id(s).ok_or_else(|| anyhow!("bad --print {s}")),
+        None => Ok(PrintMat::default_for(pr.tech)),
     }
 }
 
@@ -125,6 +135,8 @@ struct MoldReport {
     cast_g: f32,
     silicone_g: f32,
     parts: Vec<PartReport>,
+    print_material: String,
+    advice: Vec<Finding>,
     notes: Vec<String>,
     warnings: Vec<String>,
     problems: Vec<String>,
@@ -246,10 +258,18 @@ fn make(a: &Args, presets: &Presets) -> Result<()> {
     let kind = MoldKind::from_id(a.opts.get("kind").map(String::as_str).unwrap_or("block")).ok_or_else(|| anyhow!("bad --kind"))?;
     let mat = material(presets, a.opts.get("material").map(String::as_str).unwrap_or(default_material(kind)))?;
     let pr = printer(presets, a.opts.get("printer").map(String::as_str).unwrap_or("fdm_generic"))?;
+    let pm = print_mat(a, pr)?;
     let out = PathBuf::from(a.opts.get("out").cloned().unwrap_or_else(|| "mold-out".into()));
     let m = io::load_stl(path)?;
     let an = analyze(&m, &CheckSettings { min_feature: mat.min_feature_mm, min_draft_deg: mat.min_draft_deg, ..Default::default() });
     println!("{}: {}", an.verdict.label(), an.findings.iter().map(|f| f.text.as_str()).collect::<Vec<_>>().join("; "));
+    let adv = advise(&an, kind, mat, pr, pm);
+    for f in &adv {
+        println!("  {:?}: {}", f.severity, f.text);
+    }
+    if adv.iter().any(|f| f.severity == Severity::Block) && !a.opts.contains_key("force") {
+        bail!("this mold type won't work with {} (use --force to build it anyway)", mat.name);
+    }
     let t = Instant::now();
     let r = build_one(&ManifoldBackend, &an, kind, mat, pr)?;
     write_parts(&r, &out)?;
@@ -266,6 +286,8 @@ fn make(a: &Args, presets: &Presets) -> Result<()> {
         cast_g,
         silicone_g,
         parts,
+        print_material: pm.id().into(),
+        advice: adv,
         notes: r.notes.clone(),
         warnings: r.warnings.clone(),
         problems,
@@ -300,6 +322,7 @@ fn gallery(a: &Args, presets: &Presets) -> Result<()> {
         Some(s) => s.split(',').map(|k| MoldKind::from_id(k).ok_or_else(|| anyhow!("bad kind {k}"))).collect::<Result<_>>()?,
         None => MoldKind::ALL.to_vec(),
     };
+    let pm = print_mat(a, pr)?;
     let size = size_opt(a);
     let threads: usize = a.opts.get("threads").and_then(|t| t.parse().ok()).unwrap_or(4);
     let be = ManifoldBackend;
@@ -377,6 +400,8 @@ fn gallery(a: &Args, presets: &Presets) -> Result<()> {
         }
     }
     let mut reports = Vec::new();
+    // advice needs the analysis run with each material's feature size and draft
+    let mut by_mat: BTreeMap<(usize, String), Analysis> = BTreeMap::new();
     for (i, kind, r, secs) in &done {
         let (s, _) = &models[*i];
         let mat = presets.material(default_material(*kind)).unwrap();
@@ -389,6 +414,10 @@ fn gallery(a: &Args, presets: &Presets) -> Result<()> {
                 }
                 let (parts, problems) = check_parts(r, pr);
                 let (cast_g, silicone_g) = r.amounts(mat);
+                let an_m = by_mat.entry((*i, mat.id.clone())).or_insert_with(|| {
+                    analyze(&models[*i].1.mesh, &CheckSettings { min_feature: mat.min_feature_mm, min_draft_deg: mat.min_draft_deg, ..Default::default() })
+                });
+                let adv = advise(an_m, *kind, mat, pr, pm);
                 MoldReport {
                     sample: s.id.into(),
                     kind: kind.id().into(),
@@ -400,6 +429,8 @@ fn gallery(a: &Args, presets: &Presets) -> Result<()> {
                     cast_g,
                     silicone_g,
                     parts,
+                    print_material: pm.id().into(),
+                    advice: adv,
                     notes: r.notes.clone(),
                     warnings: r.warnings.clone(),
                     problems,
@@ -416,6 +447,8 @@ fn gallery(a: &Args, presets: &Presets) -> Result<()> {
                 cast_g: 0.0,
                 silicone_g: 0.0,
                 parts: vec![],
+                print_material: pm.id().into(),
+                advice: vec![],
                 notes: vec![],
                 warnings: vec![],
                 problems: vec![],
@@ -439,3 +472,58 @@ fn gallery(a: &Args, presets: &Presets) -> Result<()> {
     Ok(())
 }
 
+
+/// Which mold types work for a model with each material.
+fn advise_cmd(a: &Args, presets: &Presets) -> Result<()> {
+    let path = a.pos.first().ok_or_else(|| anyhow!("mold advise MODEL.stl [--material M] [--all]"))?;
+    let pr = printer(presets, a.opts.get("printer").map(String::as_str).unwrap_or("bambu_x1"))?;
+    let pm = print_mat(a, pr)?;
+    let m = io::load_stl(path)?;
+    let mats: Vec<&Material> = if a.opts.contains_key("all") {
+        presets.materials.iter().collect()
+    } else {
+        vec![material(presets, a.opts.get("material").map(String::as_str).unwrap_or("epoxy"))?]
+    };
+    let mut md = format!(
+        "# Mold types for {}\n\nPrinter: {} ({})\n\n| Material | Best mold type | Also works | Watch out |\n|---|---|---|---|\n",
+        Path::new(path).file_stem().and_then(|s| s.to_str()).unwrap_or(path),
+        pr.name,
+        pm.label()
+    );
+    for mat in mats {
+        let an = analyze(&m, &CheckSettings { min_feature: mat.min_feature_mm, min_draft_deg: mat.min_draft_deg, ..Default::default() });
+        let rank = rank_kinds(&an, mat, pr, pm);
+        let works: Vec<_> = rank.iter().filter(|c| c.works).collect();
+        let best = works.first();
+        let also: Vec<&str> = works.iter().skip(1).take(2).map(|c| c.kind.id()).collect();
+        let watch = match best {
+            Some(b) => b.reason.clone().unwrap_or_default(),
+            None => rank.first().and_then(|c| c.reason.clone()).unwrap_or_default(),
+        };
+        println!(
+            "{:18} {:10} {:24} {}",
+            mat.id,
+            best.map(|b| b.kind.id()).unwrap_or("none"),
+            also.join(","),
+            watch
+        );
+        md += &format!(
+            "| {} | {} | {} | {} |\n",
+            mat.name,
+            best.map(|b| b.kind.label()).unwrap_or("None: printed molds can't take it"),
+            also.join(", "),
+            watch.replace('|', "/")
+        );
+        if !a.opts.contains_key("all") {
+            if let Some(b) = best {
+                for f in advise(&an, b.kind, mat, pr, pm) {
+                    println!("  {:?}: {}", f.severity, f.text);
+                }
+            }
+        }
+    }
+    if let Some(f) = a.opts.get("md") {
+        std::fs::write(f, md)?;
+    }
+    Ok(())
+}
